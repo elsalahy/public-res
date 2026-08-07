@@ -835,10 +835,10 @@ button.timeline-link {
 }
 
   </style>
-  
+
   </head>
   <body>
-  
+
   <div id="resume">
     	<header id="header" class="clear">
     				<img class="image" src="./photo.png" alt="Ahmed Elsalahy" />
@@ -846,13 +846,13 @@ button.timeline-link {
     					<h1 class="name">Ahmed Elsalahy</h1>
     					<h2 class="label">Embedded Systems Engineer</h2>
     				</div>
-    
+
     		<span class="location">
     			<span class="city">Rotterdam,</span>
     			<span class="countryCode">Netherlands</span>
     		</span>
-    
-    
+
+
     		<div id="contact">
     			<div class="website">
     				<span class="fas fa-external-link-alt"></span>
@@ -867,7 +867,7 @@ button.timeline-link {
     				<span>Phone available on request</span>
     			</div>
     		</div>
-    
+
     		<div id="profiles">
     			<div class="item">
     				<div class="username">
@@ -895,7 +895,7 @@ button.timeline-link {
     			</div>
     		</div>
     	</header>
-    
+
     	<section class="section">
     		<section class="main-summary">
     			<div><p>Working as an embedded systems engineer in the fields of Automotive and IoT for the past 7+ years, I can tell you with confidence that it is a unique journey. After finishing my electrical engineering bachelor's, I had a goal of honing the craft of embedded software engineering. 2 master's degrees and multiple awesome projects later, and now I'm looking for the next chapter in my journey.</p></div>
@@ -904,12 +904,12 @@ button.timeline-link {
     			<button type="button" class="timeline-link alt download-btn" onclick="downloadResume()"><span class="fas fa-file-pdf"></span> Download PDF</button>
     		</section>
     	</section>
-    
+
       <section class="section">
         <header>
           <h2 class='section-title'>Work Experience <span class="item-count">(5)</span></h2>
         </header>
-    
+
         <section id="work">
             <section class="work-item">
                   <input id="work-item-3" type="checkbox" class="toggle-item" checked="checked"/>
@@ -929,8 +929,15 @@ button.timeline-link {
         	</span>            <div class="item" id="work-item">
                   <div class="summary"><p>Leading the embedded software team at a quantum technology company building secure quantum communication infrastructure.</p></div>
                   <ul class="highlights">
-                      <li><p>Lead the embedded software team, owning architecture, planning and delivery</p></li>
-                      <li><p>Develop embedded firmware for quantum-secure communication systems</p></li>
+                      <li><p>Lead and supported a young 3-engineer embedded team, owning architecture, planning and delivery across all the company product lines</p></li>
+                      <li><p>Run every technical interview across the engineering domains as the company grew to 35 people</p></li>
+                      <li><p>Defined the shared architecture and the hardware/software design principles behind every Q*Bird product, built on Yocto, PetaLinux and Rust, with a RAM-based filesystem thus creating a clean cut kernel from the ground up</p></li>
+                      <li><p>Developed the 24/7 embedded Linux services that abstract the hardware and drive the RFSoC (10 GSPS DACs, 5 GSPS ADCs) and the optical chain, handling high-speed data acquisition, processing and control</p></li>
+                      <li><p>Built a seamless Rust FPGA-to-ARM interface for controlling the fabric and fetching buffered data, combining real-time high-speed control with slower, smarter calibration logic</p></li>
+                      <li><p>Write the kernel drivers and the Rust user-space services using Tokio, Tonic, gRPC and Protocol Buffers</p></li>
+                      <li><p>Designed and helped implement the firmware for the quantum optical switch, the single point of failure in every deployment, making the system scale without giving up performance or reliability</p></li>
+                      <li><p>Built and still run the in-house Jenkins and Azure pipeline that runs hardware-in-the-loop tests across a &euro;100K+ fleet of boards</p></li>
+                      <li><p>Led the design of a high-speed Xilinx Zynq RF board on a &euro;150K R&amp;D budget, scaling production in Taiwan to 15 boards in the latest run and raising yield with hardware-in-the-loop validation on site</p></li>
                   </ul>
               </div>
             </section>
@@ -952,14 +959,18 @@ button.timeline-link {
         	</span>            <div class="item" id="work-item">
                   <div class="summary"><p>Joined Q*Bird to build embedded software for quantum communication hardware.</p></div>
                   <ul class="highlights">
-                      <li><p>Developed embedded firmware for quantum-secure communication systems</p></li>
+                      <li><p>Joined as the 5th hire after the three founders</p></li>
+                      <li><p>Defined the embedded milestones for the product, turned them into a clear technical roadmap and started building against it</p></li>
+                      <li><p>Built the embedded software from the ground up for Q*Bird's first product, delivered to our launch customer, the Port of Rotterdam, on an ambitious MVP timeline</p></li>
+                      <li><p>Brought two embedded engineers into the company to meet that timeline, and was promoted internally to Embedded Software Team Lead</p></li>
+                      <li><p>Laid a reliable foundation that the company went on to scale, successfully selling the system to customers across Europe</p></li>
                   </ul>
               </div>
             </section>
             <section class="work-item">
                   <input id="work-item-0" type="checkbox" class="toggle-item" checked="checked"/>
                 <label for="work-item-0"></label>
-    
+
               <header class="clear">
                   <div class="position">Embedded Systems Engineer</div>
                   <div class="company">Lightyear</div>
@@ -968,7 +979,7 @@ button.timeline-link {
                     <span class="endDate">- Mar 2023</span>
                 </div>
               </header>
-    
+
                 <span class="website">
         		<a target="_blank" href="https://www.lightyear.one">https://www.lightyear.one</a>
         	</span>            <div class="item" id="work-item">
@@ -989,7 +1000,7 @@ button.timeline-link {
             <section class="work-item">
                   <input id="work-item-1" type="checkbox" class="toggle-item" checked="checked"/>
                 <label for="work-item-1"></label>
-    
+
               <header class="clear">
                   <div class="position">Lead Embedded Systems Engineer</div>
                   <div class="company">The Things Network</div>
@@ -998,7 +1009,7 @@ button.timeline-link {
                     <span class="endDate">- Nov 2021</span>
                 </div>
               </header>
-    
+
                 <span class="website">
         		<a target="_blank" href="https://www.thethingsnetwork.org">https://www.thethingsnetwork.org</a>
         	</span>            <div class="item" id="work-item">
@@ -1015,7 +1026,7 @@ button.timeline-link {
             <section class="work-item">
                   <input id="work-item-2" type="checkbox" class="toggle-item" checked="checked"/>
                 <label for="work-item-2"></label>
-    
+
               <header class="clear">
                   <div class="position">Embedded Systems Engineer</div>
                   <div class="company">Valeo</div>
@@ -1024,7 +1035,7 @@ button.timeline-link {
                     <span class="endDate">- Aug 2017</span>
                 </div>
               </header>
-    
+
                 <span class="website">
         		<a target="_blank" href="https://www.valeo.com">https://www.valeo.com</a>
         	</span>            <div class="item" id="work-item">
@@ -1111,8 +1122,8 @@ button.timeline-link {
           </div>
         </section>
         <section class="project-item">
-    
-    
+
+
           <header class="clear">
             <div class="position">Generic Node</div>
           </header>
@@ -1139,8 +1150,8 @@ button.timeline-link {
           </div>
         </section>
         <section class="project-item">
-    
-    
+
+
           <header class="clear">
             <div class="position">Valeo Hardware in the Loop Test Bench (GM, Audi &amp; Daimler ADAS)</div>
           </header>
@@ -1166,8 +1177,8 @@ button.timeline-link {
           </div>
         </section>
         <section class="project-item">
-    
-    
+
+
           <header class="clear">
             <div class="position">Valeo Radar Sensor (Geely &amp; Volvo ADAS)</div>
           </header>
@@ -1187,8 +1198,8 @@ button.timeline-link {
           </div>
         </section>
         <section class="project-item">
-    
-    
+
+
           <header class="clear">
             <div class="position">Autonomous Vehicle Concept (WALL-E) (ITI Graduation Project)</div>
           </header>
@@ -1208,8 +1219,8 @@ button.timeline-link {
           </div>
         </section>
         <section class="project-item">
-    
-    
+
+
           <header class="clear">
             <div class="position">WIMS Ayn Ashya’y (Cairo Maker Hackathon)</div>
           </header>
@@ -1225,8 +1236,8 @@ button.timeline-link {
           </div>
         </section>
         <section class="project-item">
-    
-    
+
+
           <header class="clear">
             <div class="position">Raspberry Pi Controlled CNC Machine (B.Sc. Graduation Project)</div>
           </header>
@@ -1378,7 +1389,7 @@ button.timeline-link {
       <header>
         <h2 class='section-title'>Education <span class="item-count">(4)</span></h2>
       </header>
-    
+
       <section id="education">
         <section class="education-item">
           <header class="clear">
@@ -1402,9 +1413,9 @@ button.timeline-link {
               </span>
             </div>
           </header>
-    
-    
-    
+
+
+
           <div class="item">
             <div class='gpa'>
               <strong> Grade:</strong> <span>3.53</span>
@@ -1433,9 +1444,9 @@ button.timeline-link {
               </span>
             </div>
           </header>
-    
-    
-    
+
+
+
           <div class="item">
             <div class='gpa'>
               <strong> Grade:</strong> <span>2.72</span>
@@ -1464,9 +1475,9 @@ button.timeline-link {
               </span>
             </div>
           </header>
-    
-    
-    
+
+
+
           <div class="item">
             <div class='gpa'>
               <strong> Grade:</strong> <span>3.33</span>
@@ -1495,9 +1506,9 @@ button.timeline-link {
               </span>
             </div>
           </header>
-    
-    
-    
+
+
+
           <div class="item">
             <div class='gpa'>
               <strong> Grade:</strong> <span>2.30</span>
@@ -1512,7 +1523,7 @@ button.timeline-link {
       </header>
       <section id="awards">
         <section class="award-item">
-    
+
           <header class="clear">
             <div class="header-left">
               <div class="title">
@@ -1523,12 +1534,12 @@ button.timeline-link {
               2015
             </div>
           </header>
-          
+
           <div class="item">
           </div>
         </section>
         <section class="award-item">
-    
+
           <header class="clear">
             <div class="header-left">
               <div class="title">
@@ -1539,12 +1550,12 @@ button.timeline-link {
               2015
             </div>
           </header>
-          
+
           <div class="item">
           </div>
         </section>
         <section class="award-item">
-    
+
           <header class="clear">
             <div class="header-left">
               <div class="title">
@@ -1555,7 +1566,7 @@ button.timeline-link {
               2015
             </div>
           </header>
-          
+
           <div class="item">
           </div>
         </section>
