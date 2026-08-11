@@ -727,10 +727,11 @@ button.timeline-link {
     padding: 0.1em;
     -ms-word-wrap: break-word;
     word-wrap: break-word;
-    line-height: 1.25;
+    font-size: 11.5px;
+    line-height: 1.15;
   }
   @page {
-    margin: 1cm 1.4cm;
+    margin: 1cm 1.2cm;
   }
   .item-count {
     display: none;
@@ -746,7 +747,7 @@ button.timeline-link {
     background: transparent;
   }
   .section {
-    margin: 0.8rem 0;
+    margin: 0.5rem 0;
     padding: 0;
   }
   .section header {
@@ -796,7 +797,13 @@ button.timeline-link {
     padding: 0;
   }
   .highlights {
-    margin: 0.5em 0 0 0;
+    margin: 0.3em 0 0 0;
+  }
+  .highlights > li > p {
+    margin-bottom: 0.25em;
+  }
+  .section > section > section {
+    margin: 0 0 0.6em 0;
   }
   ul.keywords::before {
     content: "Skills acquired: ";
@@ -844,7 +851,7 @@ button.timeline-link {
     				<img class="image" src="./photo.png" alt="Ahmed Elsalahy" />
     				<div class="middle">
     					<h1 class="name">Ahmed Elsalahy</h1>
-    					<h2 class="label">Embedded Systems Engineer</h2>
+    					<h2 class="label">Embedded Software Team Lead</h2>
     				</div>
 
     		<span class="location">
@@ -911,7 +918,7 @@ button.timeline-link {
 
       <section class="section">
         <header>
-          <h2 class='section-title'>Work Experience <span class="item-count">(5)</span></h2>
+          <h2 class='section-title'>Work Experience <span class="item-count">(4)</span></h2>
         </header>
 
         <section id="work">
@@ -923,7 +930,7 @@ button.timeline-link {
                   <div class="position">Embedded Software Team Lead</div>
                   <div class="company">Q*Bird</div>
                 <div class="date">
-                    <span class="startDate">Sep 2023</span>
+                    <span class="startDate">Mar 2023</span>
                     <span class="endDate">- Current</span>
                 </div>
               </header>
@@ -933,41 +940,14 @@ button.timeline-link {
         	</span>            <div class="item" id="work-item">
                   <div class="summary"><p>Leading the embedded software team at a quantum technology company building secure quantum communication infrastructure.</p></div>
                   <ul class="highlights">
-                      <li><p>Lead and support a newly formed 3-engineer embedded team, owning architecture, planning and delivery across all of the company's product lines</p></li>
-                      <li><p>Ran every technical interview across the engineering domains as the company grew to 35 people</p></li>
+                      <li><p>Joined as the fifth person in the company alongside the three founders, and was promoted from Senior Embedded Software Engineer to Team Lead in Sep 2023</p></li>
+                      <li><p>Lead and support a 3-engineer embedded team, owning architecture, planning and delivery across all of the company's product lines, and ran technical interviews as the company grew to 35 people</p></li>
+                      <li><p>Set the embedded roadmap and built the software from the ground up for Q*Bird's first product, delivered to our launch customer, the Port of Rotterdam, on an ambitious MVP timeline; a foundation the company went on to scale, selling the system to customers across Europe</p></li>
                       <li><p>Defined the shared architecture and the hardware/software design principles behind every Q*Bird product, built on Yocto, PetaLinux and Rust, including a lean RAM-based filesystem and kernel I wrote from the ground up</p></li>
-                      <li><p>Developed the 24/7 embedded Linux services that abstract the hardware and drive the RFSoC (10 GSPS DACs, 5 GSPS ADCs) and the optical chain, handling high-speed data acquisition, processing and control</p></li>
-                      <li><p>Built a seamless Rust FPGA-to-ARM interface for controlling the fabric and fetching buffered data, combining real-time high-speed control with slower, smarter calibration logic</p></li>
-                      <li><p>Wrote the kernel drivers and the Rust user-space services using Tokio, Tonic, gRPC and Protocol Buffers</p></li>
-                      <li><p>Designed and helped implement the firmware for the quantum optical switch, the single point of failure in every deployment, making the system scale without giving up performance or reliability</p></li>
+                      <li><p>Developed the 24/7 embedded Linux services that abstract the hardware and drive the RFSoC (10 GSPS DACs, 5 GSPS ADCs) and the optical chain, plus a Rust FPGA-to-ARM interface pairing real-time high-speed control with slower, smarter calibration logic</p></li>
+                      <li><p>Wrote the kernel drivers and the Rust user-space services (Tokio, Tonic, gRPC, Protocol Buffers), and designed and helped implement the firmware for the quantum optical switch, the single point of failure in every deployment</p></li>
                       <li><p>Built and still run the in-house Jenkins and Azure pipeline that runs hardware-in-the-loop tests across a &euro;100K+ fleet of boards</p></li>
                       <li><p>Led the design of a high-speed Xilinx Zynq RF board on a &euro;150K R&amp;D budget, scaling production in Taiwan to 15 boards in the latest run and raising yield with hardware-in-the-loop validation on site</p></li>
-                  </ul>
-              </div>
-            </section>
-            <section class="work-item">
-                  <input id="work-item-4" type="checkbox" class="toggle-item" checked="checked"/>
-                <label for="work-item-4"></label>
-
-              <header class="clear">
-                  <div class="position">Senior Embedded Software Engineer</div>
-                  <div class="company">Q*Bird</div>
-                <div class="date">
-                    <span class="startDate">Mar 2023</span>
-                    <span class="endDate">- Sep 2023</span>
-                </div>
-              </header>
-
-                <span class="website">
-        		<a target="_blank" href="https://www.q-bird.com">https://www.q-bird.com</a>
-        	</span>            <div class="item" id="work-item">
-                  <div class="summary"><p>Joined Q*Bird to build embedded software for quantum communication hardware.</p></div>
-                  <ul class="highlights">
-                      <li><p>Joined as the fifth person in the company, alongside the three founders</p></li>
-                      <li><p>Defined the embedded milestones for the product, turned them into a clear technical roadmap and started building against it</p></li>
-                      <li><p>Built the embedded software from the ground up for Q*Bird's first product, delivered to our launch customer, the Port of Rotterdam, on an ambitious MVP timeline</p></li>
-                      <li><p>Brought two embedded engineers into the company to meet that timeline, and was promoted internally to Embedded Software Team Lead</p></li>
-                      <li><p>Laid a reliable foundation that the company went on to scale, successfully selling the system to customers across Europe</p></li>
                   </ul>
               </div>
             </section>
@@ -989,15 +969,10 @@ button.timeline-link {
         	</span>            <div class="item" id="work-item">
                   <div class="summary"><p>Reigniting my passion for clean mobility and helping to build a sustainable future with the first solar-powered electric vehicle.</p></div>
                   <ul class="highlights">
-                      <li><p>Built reliable CAN communication with other sub-systems as part of the inverter (drivetrain) team</p></li>
-                      <li><p>Implemented AUTOSAR functional safety requirements over CAN</p></li>
-                      <li><p>Integrated the Catch2 (v3) unit testing framework to increase the maturity and quality of the inverter software</p></li>
+                      <li><p>Built reliable CAN communication with other sub-systems as part of the inverter (drivetrain) team, and implemented AUTOSAR functional safety requirements over CAN</p></li>
+                      <li><p>Implemented the inverter diagnostics stack &mdash; UDS (ISO 14229) over CAN TP (ISO 15765) with AES secure access, services such as RDID, WDID and Routine Control, and firmware updates over CAN</p></li>
                       <li><p>Added CAN driver support for (statically allocated) FIFO queues and ISO 11898 interfaces</p></li>
-                      <li><p>Integrated UDS CAN ISO TP 15765 and ISO 14229 diagnostics stacks</p></li>
-                      <li><p>Implemented inverter diagnostics services such as RDID, WDID and Routine Control</p></li>
-                      <li><p>Added diagnostics secure access support for the inverter using AES</p></li>
-                      <li><p>Implemented inverter firmware updates over CAN</p></li>
-                      <li><p>Supported the telematics team in delivering over-the-air software updates</p></li>
+                      <li><p>Integrated the Catch2 (v3) unit testing framework to increase the maturity and quality of the inverter software, and supported the telematics team in delivering over-the-air updates</p></li>
                   </ul>
               </div>
             </section>
@@ -1057,7 +1032,7 @@ button.timeline-link {
       </section>
     <section class="section">
       <header>
-        <h2 class='section-title'>Projects <span class="item-count">(8)</span></h2>
+        <h2 class='section-title'>Projects <span class="item-count">(3)</span></h2>
       </header>
       <section id="projects">
         <section class="project-item">
@@ -1065,6 +1040,10 @@ button.timeline-link {
 
           <header class="clear">
             <div class="position">Falqon Series (MQX4000, MQT4000, MQS4000)</div>
+            <div class="date">
+                <span class="startDate">2023</span>
+                <span class="endDate">- Current</span>
+            </div>
           </header>
           <span class="website">
             <a target="_blank" href="https://www.q-bird.com/products/">https://www.q-bird.com/products/</a>
@@ -1097,31 +1076,20 @@ button.timeline-link {
 
 
           <header class="clear">
-            <div class="position">Lightyear Zero (Inverter sub-system)</div>
+            <div class="position">Products and platforms</div>
+            <div class="date">
+                <span class="startDate">2015</span>
+                <span class="endDate">- 2023</span>
+            </div>
           </header>
           <span class="website">
-            <a target="_blank" href="https://lightyear.one/lightyear-0">https://lightyear.one/lightyear-0</a>
+            <a target="_blank" href="https://ahmedelsalahy.com/projects/">Full write-ups and photos: ahmedelsalahy.com/projects</a>
           </span>
-          <ul class="keywords">
-              <li>C</li>
-              <li>C++ (17)</li>
-              <li>CAN</li>
-              <li>Diagnostics</li>
-              <li>FUOTA</li>
-              <li>UDS ISO 14229</li>
-              <li>CAN TP ISO 15765</li>
-              <li>SmartFusion2</li>
-              <li>Verilog</li>
-              <li>FPGA</li>
-              <li>Libero</li>
-              <li>Python</li>
-              <li>AUTOSAR</li>
-              <li>Functional Safety</li>
-              <li>AES</li>
-          </ul>
           <div class="item">
             <ul class="highlights">
-                <li><p>A long-range, energy-efficient, solar-powered electric vehicle</p></li>
+                <li><p>Lightyear Zero inverter (2021 &ndash; 2023): CAN, UDS diagnostics, AUTOSAR functional safety and firmware updates</p></li>
+                <li><p>Generic Node (2019 &ndash; 2021): open-source LoRaWAN reference device with ARM, Semtech, Microchip and ST</p></li>
+                <li><p>Valeo ADAS (2015 &ndash; 2017): HIL test benches for GM, Audi and Daimler; radar validation for Geely and Volvo</p></li>
             </ul>
           </div>
         </section>
@@ -1129,131 +1097,26 @@ button.timeline-link {
 
 
           <header class="clear">
-            <div class="position">Generic Node</div>
-          </header>
-          <span class="website">
-            <a target="_blank" href="https://www.genericnode.com">https://www.genericnode.com</a>
-          </span>
-          <ul class="keywords">
-              <li>C</li>
-              <li>C++ (11)</li>
-              <li>SAMR34</li>
-              <li>STM32WL</li>
-              <li>I2C</li>
-              <li>FUOTA</li>
-              <li>ATECC608A</li>
-              <li>Bare-metal</li>
-              <li>FreeRTOS</li>
-              <li>Mbed OS</li>
-              <li>Azure RTOS</li>
-          </ul>
-          <div class="item">
-            <ul class="highlights">
-                <li><p>Reference LoRaWAN IoT device with multiple use cases</p></li>
-            </ul>
-          </div>
-        </section>
-        <section class="project-item">
-
-
-          <header class="clear">
-            <div class="position">Valeo Hardware in the Loop Test Bench (GM, Audi &amp; Daimler ADAS)</div>
-          </header>
-          <ul class="keywords">
-              <li>FPGA</li>
-              <li>VHDL</li>
-              <li>C</li>
-              <li>Microblaze</li>
-              <li>Quad-Core</li>
-              <li>HIL</li>
-              <li>RTOS</li>
-              <li>CAN</li>
-              <li>FlexRay</li>
-              <li>SPI</li>
-          </ul>
-          <div class="item">
-            <ul class="highlights">
-                <li><p>Developed the SPI bus protocol used in the testing of Valeo Vision products</p></li>
-                <li><p>Developed multiple CAN diagnostics features for ultrasonic parking-assist systems</p></li>
-                <li><p>Developed quad-core compatible firmware, increasing performance by 30%</p></li>
-                <li><p>Optimized software drivers to take advantage of the quad-core system</p></li>
-            </ul>
-          </div>
-        </section>
-        <section class="project-item">
-
-
-          <header class="clear">
-            <div class="position">Valeo Radar Sensor (Geely &amp; Volvo ADAS)</div>
-          </header>
-          <ul class="keywords">
-              <li>Java</li>
-              <li>CAN</li>
-              <li>Diagnostics</li>
-              <li>UDS ISO 14229</li>
-              <li>AUTOSAR</li>
-              <li>HIL</li>
-              <li>MCDC</li>
-          </ul>
-          <div class="item">
-            <ul class="highlights">
-                <li><p>Used the UDS ISO 14229 standard to validate the Geely/Volvo functional requirements</p></li>
-            </ul>
-          </div>
-        </section>
-        <section class="project-item">
-
-
-          <header class="clear">
-            <div class="position">Autonomous Vehicle Concept (WALL-E) (ITI Graduation Project)</div>
+            <div class="position">Where I started</div>
+            <div class="date">
+                <span class="startDate">2014</span>
+                <span class="endDate">- 2015</span>
+            </div>
           </header>
           <ul class="keywords">
               <li>SLAM</li>
               <li>OpenCV</li>
-              <li>Servo Motor</li>
-              <li>PWM</li>
-              <li>UART</li>
               <li>BeagleBone Black</li>
-              <li>Ultrasonic Sensor</li>
-          </ul>
-          <div class="item">
-            <ul class="highlights">
-                <li><p>Used AI concepts, robotics, image processing, communication protocols and module integration to build a fully autonomous system</p></li>
-            </ul>
-          </div>
-        </section>
-        <section class="project-item">
-
-
-          <header class="clear">
-            <div class="position">WIMS Ayn Ashya’y (Cairo Maker Hackathon)</div>
-          </header>
-          <ul class="keywords">
               <li>nRF24L01</li>
-              <li>HC-05</li>
               <li>Bluetooth</li>
-          </ul>
-          <div class="item">
-            <ul class="highlights">
-                <li><p>Used three wireless transceiver modules communicating with each other to build low-cost, low-power tags that remind users of their belongings by sounding an alert or notifying them on mobile</p></li>
-            </ul>
-          </div>
-        </section>
-        <section class="project-item">
-
-
-          <header class="clear">
-            <div class="position">Raspberry Pi Controlled CNC Machine (B.Sc. Graduation Project)</div>
-          </header>
-          <ul class="keywords">
-              <li>PIC 18F4550</li>
               <li>Raspberry Pi</li>
-              <li>SPI</li>
-              <li>Udev Rules</li>
+              <li>PIC 18F4550</li>
           </ul>
           <div class="item">
             <ul class="highlights">
-                <li><p>Replaced the USB interface on an industrial CNC machine, significantly reducing production cost</p></li>
+                <li><p>Autonomous vehicle concept (WALL-E, ITI graduation project, 2015): robotics, vision and sensor fusion</p></li>
+                <li><p>WIMS Ayn Ashya'y (Cairo Maker Hackathon, 2015): low-power wireless tags for tracking belongings; 4th place</p></li>
+                <li><p>Raspberry Pi controlled CNC machine (B.Sc. project, 2014): replaced the USB interface, cutting cost</p></li>
             </ul>
           </div>
         </section>
@@ -1269,11 +1132,12 @@ button.timeline-link {
     				Programming Languages
     			</h3>
     			 			<ul class="keywords">
-    				<li>Assembly</li>
+    				<li>Rust</li>
     				<li>C</li>
     				<li>C++</li>
-    				<li>VHDL</li>
     				<li>Python</li>
+    				<li>VHDL</li>
+    				<li>Assembly</li>
     				<li>Java</li>
     				<li>JavaScript</li>
     			</ul>
@@ -1283,10 +1147,16 @@ button.timeline-link {
     				SW Stacks
     			</h3>
     			 			<ul class="keywords">
-    				<li>LWIP</li>
+    				<li>Embedded Linux</li>
+    				<li>Yocto</li>
+    				<li>PetaLinux</li>
+    				<li>Tokio</li>
+    				<li>gRPC, Protocol Buffers</li>
     				<li>FreeRTOS</li>
     				<li>Mbed OS</li>
+    				<li>Azure RTOS</li>
     				<li>LoRaMac-node</li>
+    				<li>LWIP</li>
     			</ul>
     		</div>
     		<div class="item">
@@ -1305,13 +1175,16 @@ button.timeline-link {
     				Architectures
     			</h3>
     			 			<ul class="keywords">
+    				<li>Xilinx Zynq UltraScale+ RFSoC</li>
+    				<li>Xilinx Zynq-7000</li>
+    				<li>Xilinx Spartan 6A</li>
+    				<li>Microchip SmartFusion2</li>
+    				<li>MicroBlaze</li>
+    				<li>ARM: STM32WL, SAMR34</li>
+    				<li>ARM: AM3358, BCM2835</li>
+    				<li>ARM: TM4C123</li>
     				<li>PIC: 16F877A, 18F4550</li>
     				<li>ATmega: 16, 32, 328p, 2560</li>
-    				<li>ARM: SAMR34, STM32WL</li>
-    				<li>ARM: BCM2835, AM3358, TM4C123</li>
-    				<li>Xilinx FPGA: Spartan 6A (MicroBlaze)</li>
-    				<li>Xilinx FPGA: Zynq-7000</li>
-    				<li>Microchip FPGA: SmartFusion2</li>
     			</ul>
     		</div>
     		<div class="item">
@@ -1331,34 +1204,33 @@ button.timeline-link {
     				Tools
     			</h3>
     			 			<ul class="keywords">
+    				<li>Version Control (SVN, GIT)</li>
+    				<li>Source Tree</li>
+    				<li>GitKraken</li>
     				<li>CMake</li>
     				<li>Ninja</li>
     				<li>Make</li>
+    				<li>Docker</li>
+    				<li>Jenkins</li>
+    				<li>Azure Pipelines</li>
+    				<li>CircleCI</li>
+    				<li>Clang, LLVM</li>
+    				<li>OpenMP</li>
+    				<li>Google Test</li>
     				<li>Visual Studio Code</li>
     				<li>STM32CubeIDE</li>
     				<li>Eclipse</li>
-    				<li>Google Test</li>
     				<li>AtmelStudio</li>
     				<li>Borland C</li>
-    				<li>Version Control (SVN, GIT)</li>
-    				<li>DOORS</li>
-    				<li>Source Tree</li>
-    				<li>GitKraken</li>
-    				<li>iPerf3</li>
-    				<li>LLVM</li>
-    				<li>OpenMP</li>
+    				<li>Xilinx (ISE, Vivado) Design Suites</li>
+    				<li>Libero SoC Design Suite</li>
     				<li>Cadence PCB Design</li>
     				<li>KiCad</li>
-    				<li>XILINX (ISE, Vivado) Design Suites</li>
-    				<li>Jira</li>
+    				<li>DOORS</li>
     				<li>Jama</li>
-    				<li>Confluence</li>
-    				<li>Docker</li>
-    				<li>Jenkins</li>
-    				<li>CircleCI</li>
-    				<li>Clang toolchain</li>
+    				<li>Jira, Confluence</li>
     				<li>Busmaster</li>
-    				<li>Libero SoC Design Suite</li>
+    				<li>iPerf3</li>
     			</ul>
     		</div>
     		<div class="item">
@@ -1366,12 +1238,14 @@ button.timeline-link {
     				Automotive
     			</h3>
     			 			<ul class="keywords">
-    				<li>ISO 14229</li>
-    				<li>Vector Canoe</li>
-    				<li>FIBEX</li>
-    				<li>DBC</li>
-    				<li>ARXML</li>
+    				<li>UDS (ISO 14229)</li>
+    				<li>CAN TP (ISO 15765)</li>
     				<li>AUTOSAR</li>
+    				<li>Functional Safety</li>
+    				<li>HIL testing</li>
+    				<li>Vector CANoe</li>
+    				<li>FIBEX</li>
+    				<li>DBC, ARXML</li>
     			</ul>
     		</div>
     		<div class="item">
@@ -1381,10 +1255,10 @@ button.timeline-link {
     			 			<ul class="keywords">
     				<li>LoRaWAN</li>
     				<li>MQTT</li>
-    				<li>AES</li>
-    				<li>ECDSA</li>
+    				<li>FUOTA</li>
+    				<li>AES, ECDSA, mTLS</li>
     				<li>Ethernet (TCP, UDP)</li>
-    				<li>IETF Suit Manifest</li>
+    				<li>IETF SUIT Manifest</li>
     			</ul>
     		</div>
     	</section>
@@ -1417,14 +1291,6 @@ button.timeline-link {
               </span>
             </div>
           </header>
-
-
-
-          <div class="item">
-            <div class='gpa'>
-              <strong> Grade:</strong> <span>3.53</span>
-            </div>
-          </div>
         </section>
         <section class="education-item">
           <header class="clear">
@@ -1448,14 +1314,6 @@ button.timeline-link {
               </span>
             </div>
           </header>
-
-
-
-          <div class="item">
-            <div class='gpa'>
-              <strong> Grade:</strong> <span>2.72</span>
-            </div>
-          </div>
         </section>
         <section class="education-item">
           <header class="clear">
@@ -1479,14 +1337,6 @@ button.timeline-link {
               </span>
             </div>
           </header>
-
-
-
-          <div class="item">
-            <div class='gpa'>
-              <strong> Grade:</strong> <span>3.33</span>
-            </div>
-          </div>
         </section>
         <section class="education-item">
           <header class="clear">
@@ -1510,20 +1360,12 @@ button.timeline-link {
               </span>
             </div>
           </header>
-
-
-
-          <div class="item">
-            <div class='gpa'>
-              <strong> Grade:</strong> <span>2.30</span>
-            </div>
-          </div>
         </section>
       </section>
     </section>
     <section class="section">
       <header>
-        <h2 class='section-title'>Awards</h2>
+        <h2 class='section-title'>Certifications &amp; Recognition</h2>
       </header>
       <section id="awards">
         <section class="award-item">
@@ -1531,15 +1373,21 @@ button.timeline-link {
           <header class="clear">
             <div class="header-left">
               <div class="title">
-                4th place, Cairo Maker Hackathon (WIMS project)
+                Featured in &ldquo;The People&rdquo; interview series
+              </div>
+              <div class="awarder">
+                ZSA Technology Labs
               </div>
             </div>
             <div class="date">
-              2015
+              2025
             </div>
           </header>
 
           <div class="item">
+            <span class="website">
+              <a target="_blank" href="https://people.zsa.io/ahmed-elsalahy">people.zsa.io/ahmed-elsalahy</a>
+            </span>
           </div>
         </section>
         <section class="award-item">
@@ -1547,7 +1395,29 @@ button.timeline-link {
           <header class="clear">
             <div class="header-left">
               <div class="title">
-                British Council Academic IELTS
+                Linux kernel driver development
+              </div>
+              <div class="awarder">
+                Bootlin
+              </div>
+            </div>
+            <div class="date">
+              Apr 2024
+            </div>
+          </header>
+
+          <div class="item">
+            <span class="website">
+              <a target="_blank" href="https://bootlin.com/doc/training/certificates/2024/linux-kernel/ahmed-elsalahy-61cdafd82b8189f3f5470c9ceff6ed8e41889f33/">Verify certificate at bootlin.com</a>
+            </span>
+          </div>
+        </section>
+        <section class="award-item">
+
+          <header class="clear">
+            <div class="header-left">
+              <div class="title">
+                4th place, Cairo Maker Hackathon (WIMS project)
               </div>
             </div>
             <div class="date">
@@ -1574,47 +1444,6 @@ button.timeline-link {
           <div class="item">
           </div>
         </section>
-      </section>
-    </section>
-    <section class="section">
-      <header>
-        <h2 class='section-title'>Interests</h2>
-      </header>
-      <section id="interests">
-        <div class="item">
-          <h3 class="name">
-            Playing
-          </h3>
-          <ul class="keywords">
-            <li>Chess</li>
-            <li>Football</li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3 class="name">
-            Traveling
-          </h3>
-          <ul class="keywords">
-            <li>This wonderful planet</li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3 class="name">
-            Teaching
-          </h3>
-          <ul class="keywords">
-            <li>Embedded Systems</li>
-            <li>Robotics</li>
-          </ul>
-        </div>
-        <div class="item">
-          <h3 class="name">
-            Writing
-          </h3>
-          <ul class="keywords">
-            <li>Tech Reviews</li>
-          </ul>
-        </div>
       </section>
     </section>
 

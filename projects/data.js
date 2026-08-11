@@ -33,6 +33,120 @@ var PLACEHOLDER = { thumb: "img/_placeholder/photo.svg", full: "img/_placeholder
 window.PROJECTS = [
 
   {
+    id: "falqon-series",
+    title: "Falqon Series (MQX4000, MQT4000, MQS4000)",
+    category: "Product line",
+    dateLabel: "2023 – present · Q*Bird",
+    tags: ["Rust", "FPGA", "Embedded Linux", "Yocto", "PetaLinux", "Vivado", "CAN", "I2C", "SPI", "SFP", "mTLS", "Tokio", "Jenkins", "Azure"],
+    blurb: "Q*Bird's quantum-secure communication product line: centre hub, user node and optical switch.",
+    description: "The Falqon series is Q*Bird's quantum key distribution product line, deployed with customers across Europe. I architected the embedded software shared by all three products — a Rust and embedded Linux platform on Xilinx RFSoC hardware, built with Yocto and PetaLinux on a RAM-based filesystem — and led the firmware for each product in the chain.",
+    highlights: [
+      "MQX4000 Center Hub: architected and built firmware that runs 24/7 with zero downtime, continuously fetching high-speed ADC data sampled on the FPGA and keeping the optical chain accurately calibrated",
+      "MQT4000 User Node: designed a microservice calibration system for precise, real-time control of multiple high-speed DACs and ADCs, with coordinated control of the laser",
+      "MQS4000 Optical Switch: designed and implemented a high-density optical-splice path switcher driven over an Ethernet interface",
+      "Shared platform: one architecture and design language across the line, with kernel drivers and Rust services on Tokio, Tonic, gRPC and Protocol Buffers"
+    ],
+    links: [
+      { label: "Q*Bird products", url: "https://www.q-bird.com/products/" }
+    ],
+    video: "",
+    images: [
+      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the Falqon series hardware" })
+    ]
+  }
+
+  ,{
+    id: "lightyear-zero-inverter",
+    title: "Lightyear Zero (Inverter sub-system)",
+    category: "Production vehicle",
+    dateLabel: "2021 – 2023 · Lightyear",
+    tags: ["C", "C++ (17)", "CAN", "Diagnostics", "FUOTA", "UDS ISO 14229", "CAN TP ISO 15765", "SmartFusion2", "Verilog", "FPGA", "Libero", "Python", "AUTOSAR", "Functional Safety", "AES"],
+    blurb: "Inverter software for the first long-range, solar-powered electric production car.",
+    description: "Lightyear Zero is a long-range, energy-efficient, solar-powered electric vehicle. As part of the inverter (drivetrain) team I owned the CAN communication, the diagnostics stack and firmware updates for the inverter sub-system, alongside the functional safety requirements that a production vehicle demands.",
+    highlights: [
+      "Built reliable CAN communication between the inverter and the other vehicle sub-systems",
+      "Implemented AUTOSAR functional safety requirements over CAN",
+      "Implemented the diagnostics stack: UDS (ISO 14229) over CAN TP (ISO 15765), with services such as RDID, WDID and Routine Control",
+      "Added diagnostics secure access using AES, and firmware updates over CAN",
+      "Added CAN driver support for statically allocated FIFO queues and ISO 11898 interfaces",
+      "Integrated the Catch2 (v3) unit testing framework to raise the maturity and quality of the inverter software",
+      "Supported the telematics team in delivering over-the-air software updates"
+    ],
+    links: [
+      { label: "Lightyear 0", url: "https://lightyear.one/lightyear-0" }
+    ],
+    video: "",
+    images: [
+      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the Lightyear Zero or the inverter" })
+    ]
+  }
+
+  ,{
+    id: "generic-node",
+    title: "Generic Node",
+    category: "Open-source reference design",
+    dateLabel: "2019 – 2021 · The Things Network",
+    tags: ["C", "C++ (11)", "LoRaWAN", "SAMR34", "STM32WL", "FUOTA", "ATECC608A", "Bare-metal", "FreeRTOS", "Mbed OS", "Azure RTOS", "I2C"],
+    blurb: "Open-source LoRaWAN reference device built with ARM, Semtech, Microchip and STMicroelectronics.",
+    description: "The Generic Node is a low-power LoRaWAN reference design from The Things Network, built in close collaboration with ARM, Semtech, Microchip and STMicroelectronics. It gives IoT developers a secure, production-ready starting point covering hardware, firmware and over-the-air updates.",
+    highlights: [
+      "Built low-power LoRaWAN IoT reference designs in close collaboration with ARM, Semtech, Microchip and STMicroelectronics",
+      "Integrated ATECC608A Microchip secure elements into various LoRaWAN stacks",
+      "Designed and implemented firmware updates over the air (bootloader and update client) for Microchip SAMR34 and STMicroelectronics STM32WL",
+      "Designed and implemented OS and bare-metal compatible sensor drivers (qtouch, accelerometer, temperature, humidity and time-of-flight sensors)",
+      "Integrated the board support package with multiple operating systems (Mbed OS, Azure RTOS (ThreadX), FreeRTOS)"
+    ],
+    links: [
+      { label: "genericnode.com", url: "https://www.genericnode.com" }
+    ],
+    video: "",
+    images: [
+      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the Generic Node device" })
+    ]
+  }
+
+  ,{
+    id: "valeo-hil-test-bench",
+    title: "Valeo Hardware-in-the-Loop Test Bench (GM, Audi & Daimler ADAS)",
+    category: "Test system",
+    dateLabel: "2015 – 2017 · Valeo",
+    tags: ["FPGA", "VHDL", "C", "MicroBlaze", "Quad-core", "HIL", "RTOS", "CAN", "FlexRay", "SPI"],
+    blurb: "HIL test-bench firmware used to validate driver-assistance products for GM, Audi and Daimler.",
+    description: "A hardware-in-the-loop test bench for Valeo's driver-assistance products, developed with GM, Audi and Daimler. The bench simulates vehicle buses and sensor inputs so ADAS firmware can be exercised against realistic scenarios before it reaches a car.",
+    highlights: [
+      "Developed the SPI bus protocol used in the testing of Valeo Vision products",
+      "Developed multiple CAN diagnostics features for ultrasonic parking-assist systems",
+      "Developed quad-core compatible firmware, increasing performance by 30%",
+      "Optimized software drivers to take advantage of the quad-core system",
+      "Optimized the performance of CAN, FlexRay, SPI and Ethernet drivers"
+    ],
+    links: [],
+    video: "",
+    images: [
+      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the HIL test bench" })
+    ]
+  }
+
+  ,{
+    id: "valeo-radar-sensor",
+    title: "Valeo Radar Sensor (Geely & Volvo ADAS)",
+    category: "Production ADAS",
+    dateLabel: "2015 – 2017 · Valeo",
+    tags: ["Java", "CAN", "Diagnostics", "UDS ISO 14229", "AUTOSAR", "HIL", "MCDC"],
+    blurb: "Requirements validation for radar sensors shipping in Geely and Volvo production cars.",
+    description: "Validation of Valeo radar sensors destined for Geely and Volvo production vehicles, working against the customers' functional requirements and the UDS diagnostics standard.",
+    highlights: [
+      "Used the UDS ISO 14229 standard to validate the Geely and Volvo functional requirements",
+      "Validated requirements for radar sensors that shipped in production cars"
+    ],
+    links: [],
+    video: "",
+    images: [
+      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo related to the radar sensor work" })
+    ]
+  }
+
+  ,{
     id: "wall-e-autonomous-vehicle",
     title: "Autonomous Vehicle Concept “WALL-E”",
     category: "Graduation project",
@@ -52,6 +166,47 @@ window.PROJECTS = [
     images: [
       Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the WALL-E robot car" }),
       Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add another WALL-E photo" })
+    ]
+  }
+
+  ,{
+    id: "wims-ayn-ashyay",
+    title: "WIMS Ayn Ashya’y",
+    category: "Hackathon",
+    dateLabel: "2015 · Cairo Maker Hackathon",
+    tags: ["nRF24L01", "HC-05", "Bluetooth", "Low power"],
+    blurb: "Low-cost wireless tags that remind you where your belongings are — 4th place at the Cairo Maker Hackathon.",
+    description: "WIMS (“Ayn Ashya’y”, Arabic for “where are my things”) is a set of low-cost, low-power wireless tags you attach to everyday belongings. Three transceiver modules talk to each other to keep track of the tags, alerting you with a sound or a phone notification when something is left behind. It placed 4th at the Cairo Maker Hackathon.",
+    highlights: [
+      "Used three wireless transceiver modules communicating with each other to track tagged belongings",
+      "Kept the tags low-cost and low-power so they could run unattended on everyday items",
+      "Alerted the user by sounding an alarm or notifying them on mobile over Bluetooth",
+      "4th place, Cairo Maker Hackathon (2015)"
+    ],
+    links: [],
+    video: "",
+    images: [
+      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the WIMS tags or the hackathon" })
+    ]
+  }
+
+  ,{
+    id: "raspberry-pi-cnc",
+    title: "Raspberry Pi Controlled CNC Machine",
+    category: "Graduation project",
+    dateLabel: "2014 · B.Sc., Assiut University",
+    tags: ["PIC 18F4550", "Raspberry Pi", "SPI", "Udev Rules", "USB"],
+    blurb: "Replaced the USB control interface of an industrial CNC machine, cutting production cost significantly.",
+    description: "My electrical engineering graduation project: replacing the proprietary USB interface of an industrial CNC machine with a Raspberry Pi and a PIC 18F4550, driving the machine over SPI. The replacement kept the machine fully functional while significantly reducing the cost of production.",
+    highlights: [
+      "Replaced the USB interface on an industrial CNC machine, significantly reducing production cost",
+      "Drove the machine from a Raspberry Pi over SPI via a PIC 18F4550",
+      "Wrote udev rules so the controller was recognised and mounted reliably on boot"
+    ],
+    links: [],
+    video: "",
+    images: [
+      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the CNC machine or controller" })
     ]
   }
 
