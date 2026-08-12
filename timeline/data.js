@@ -71,7 +71,7 @@ window.TIMELINE = [
 
   {
     id: "ttn-generic-node",
-    title: "Lead Embedded Systems Engineer",
+    title: "Embedded Systems Engineer",
     org: "The Things Network",
     dateLabel: "Jan 2019 – Nov 2021",
     sortKey: 2019.0,
@@ -158,7 +158,7 @@ window.TIMELINE = [
     description: "The student projects that set the direction: an autonomous-vehicle concept, a wireless hackathon build, and a Raspberry-Pi-controlled CNC machine.",
     achievements: [
       "Autonomous Vehicle Concept 'WALL-E' (ITI graduation) — SLAM, OpenCV, BeagleBone Black",
-      "WIMS 'Ayn Ashya'y' (Cairo Maker Hackathon) — low-cost wireless item-reminder tags",
+      "WIMS 'Where Is My Stuff' (Cairo Maker Hackathon) — low-cost wireless item-reminder tags",
       "Raspberry-Pi-controlled CNC machine (B.Sc. graduation) — replaced the USB interface to cut production cost"
     ],
     images: [

@@ -181,10 +181,25 @@ Same static, push-to-deploy model. Structure mirrors the timeline:
 
 ### Recipe: add a video
 Set the project's `video` to a **YouTube or Vimeo URL** (any common form, e.g.
-`https://youtu.be/ID`, `https://www.youtube.com/watch?v=ID`, `https://vimeo.com/ID`).
+`https://youtu.be/ID`, `https://www.youtube.com/watch?v=ID`,
+`https://www.youtube.com/live/ID`, `https://vimeo.com/ID`).
 It renders a click-to-play embedded player in the detail popup (privacy-friendly:
 nothing loads from the video host until the viewer clicks Play). Any other URL
 becomes a simple "Watch video" button instead. Leave `""` for no video.
+
+For **several videos**, set `video` to an array — each entry either a URL or a
+`{ url, label }` object — and each renders its own player, in array order, with
+the label shown as a caption underneath:
+
+```js
+video: [
+  { url: "https://youtu.be/ID1", label: "Getting started" },
+  { url: "https://youtu.be/ID2?t=470", label: "Deep dive, from my introduction" }
+],
+```
+
+A `?t=` / `&t=` start time (`t=470` or `t=470s`) is honoured — the player opens
+at that moment. Strip YouTube's `si=` share-tracking parameter before pasting.
 
 ### Recipe: add photos to a project
 Same as the timeline: optimize first (thumb ~320px `NN-thumb.jpg` < 40 KB, full

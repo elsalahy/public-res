@@ -109,6 +109,8 @@
   }
   .pd-videobtn:hover .pd-play { background: #ff6d1f; }
   .pd-videobtn:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+  /* caption under a video; sits outside .pd-video so it survives click-to-play */
+  .pd-videocap { margin: -0.9rem 0 1.2rem; font-size: 0.92rem; color: #5a6672; }
 
   /* gallery (shared look with the timeline) */
   .pd-gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 8px; }
@@ -186,9 +188,15 @@
 
     /* resolve a YouTube/Vimeo URL to an embeddable form (privacy-friendly) */
     function videoEmbed(url) {
-      var yt = String(url).match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
-      if (yt) return { embed: "https://www.youtube-nocookie.com/embed/" + yt[1] + "?autoplay=1&rel=0",
-                       thumb: "https://i.ytimg.com/vi/" + yt[1] + "/hqdefault.jpg" };
+      var src = String(url);
+      var yt = src.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{11})/);
+      if (yt) {
+        /* honour a ?t=/&t= start time (t=470 or t=470s) so a link can open at a given moment */
+        var at = src.match(/[?&](?:t|start)=(\d+)/);
+        return { embed: "https://www.youtube-nocookie.com/embed/" + yt[1] + "?autoplay=1&rel=0" +
+                        (at ? "&start=" + at[1] : ""),
+                 thumb: "https://i.ytimg.com/vi/" + yt[1] + "/hqdefault.jpg" };
+      }
       var vm = String(url).match(/vimeo\.com\/(?:video\/)?(\d+)/);
       if (vm) return { embed: "https://player.vimeo.com/video/" + vm[1] + "?autoplay=1", thumb: null };
       return null;
@@ -241,19 +249,24 @@
     var lastFocus = null;
 
     function buildDetail(p) {
-      var v = p.video ? videoEmbed(p.video) : null;
-      var videoHtml = "";
-      if (p.video) {
-        if (v) {
-          var bg = v.thumb ? ' style="background-image:url(' + esc(v.thumb) + ')"' : "";
-          videoHtml = '<div class="pd-video">' +
-            '<button class="pd-videobtn" type="button" data-embed="' + esc(v.embed) + '"' + bg +
-            ' aria-label="Play video"><span class="pd-play fas fa-play" aria-hidden="true"></span></button></div>';
-        } else {
-          videoHtml = '<p class="pd-links"><a class="pd-link" href="' + esc(p.video) + '" target="_blank" rel="noopener">' +
-            '<span class="fas fa-play" aria-hidden="true"></span> Watch video</a></p>';
+      /* `video` may be a single URL, or an array of URLs / { url, label } objects */
+      var vids = !p.video ? [] : (Array.isArray(p.video) ? p.video : [p.video]);
+      var videoHtml = vids.map(function (item) {
+        var url = (typeof item === "string") ? item : (item && item.url);
+        if (!url) return "";
+        var label = (item && item.label) ? item.label : "";
+        var v = videoEmbed(url);
+        if (!v) {
+          return '<p class="pd-links"><a class="pd-link" href="' + esc(url) + '" target="_blank" rel="noopener">' +
+            '<span class="fas fa-play" aria-hidden="true"></span> ' + esc(label || "Watch video") + "</a></p>";
         }
-      }
+        var bg = v.thumb ? ' style="background-image:url(' + esc(v.thumb) + ')"' : "";
+        return '<div class="pd-video">' +
+            '<button class="pd-videobtn" type="button" data-embed="' + esc(v.embed) + '"' + bg +
+            ' aria-label="Play video' + (label ? ": " + esc(label) : "") + '">' +
+            '<span class="pd-play fas fa-play" aria-hidden="true"></span></button></div>' +
+          (label ? '<p class="pd-videocap">' + esc(label) + "</p>" : "");
+      }).join("");
 
       var ach = (p.highlights || []).map(function (a) { return "<li>" + esc(a) + "</li>"; }).join("");
       var achHtml = ach ? '<ul class="pd-ach">' + ach + "</ul>" : "";

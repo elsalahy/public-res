@@ -23,7 +23,10 @@
  *   links       array of { label, url } external links (optional)
  *   video       a YouTube or Vimeo URL — embeds a click-to-play player in the
  *               detail popup. Any other URL becomes a "Watch video" button.
- *               Leave "" for no video. (optional)
+ *               For several videos, pass an array of { url, label } objects (or
+ *               plain URLs); each renders its own player, in order. A ?t=/&t=
+ *               start time in the URL is honoured. Leave "" for no video.
+ *               (optional)
  *   images      array of { thumb, full, alt }. The FIRST image is the card
  *               cover. Use the placeholder below until you have real photos.
  * ==========================================================================*/
@@ -44,7 +47,8 @@ window.PROJECTS = [
       "MQX4000 Center Hub: architected and built firmware that runs 24/7 with zero downtime, continuously fetching high-speed ADC data sampled on the FPGA and keeping the optical chain accurately calibrated",
       "MQT4000 User Node: designed a microservice calibration system for precise, real-time control of multiple high-speed DACs and ADCs, with coordinated control of the laser",
       "MQS4000 Optical Switch: designed and implemented a high-density optical-splice path switcher driven over an Ethernet interface",
-      "Shared platform: one architecture and design language across the line, with kernel drivers and Rust services on Tokio, Tonic, gRPC and Protocol Buffers"
+      "Shared platform: one architecture and design language across the line, with kernel drivers and Rust services on Tokio, Tonic, gRPC and Protocol Buffers",
+      "Link monitoring: an SFP transceiver driver built on the SFF-8472 digital diagnostics interface over I2C, reading optical power and transceiver health straight from the module so deployed systems raise alarms on signal loss or a degrading link instead of failing silently"
     ],
     links: [
       { label: "Q*Bird products", url: "https://www.q-bird.com/products/" }
@@ -87,9 +91,11 @@ window.PROJECTS = [
     category: "Open-source reference design",
     dateLabel: "2019 – 2021 · The Things Network",
     tags: ["C", "C++ (11)", "LoRaWAN", "SAMR34", "STM32WL", "FUOTA", "ATECC608A", "Bare-metal", "FreeRTOS", "Mbed OS", "Azure RTOS", "I2C"],
-    blurb: "Open-source LoRaWAN reference device built with ARM, Semtech, Microchip and STMicroelectronics.",
-    description: "The Generic Node is a low-power LoRaWAN reference design from The Things Network, built in close collaboration with ARM, Semtech, Microchip and STMicroelectronics. It gives IoT developers a secure, production-ready starting point covering hardware, firmware and over-the-air updates.",
+    blurb: "Open-source LoRaWAN reference device built with ARM, Semtech, Microchip and STMicroelectronics — 4,000 units produced.",
+    description: "The Generic Node is a low-power LoRaWAN reference design from The Things Network, built in close collaboration with ARM, Semtech, Microchip and STMicroelectronics. It gives IoT developers a secure, production-ready starting point covering hardware, firmware and over-the-air updates — and it went the whole way from reference design to a 4,000-unit manufacturing run.",
     highlights: [
+      "Taken from reference design through to volume manufacturing, with 4,000 units produced",
+      "Featured on Arm's Software Developers channel in the Innovation Coffee series",
       "Built low-power LoRaWAN IoT reference designs in close collaboration with ARM, Semtech, Microchip and STMicroelectronics",
       "Integrated ATECC608A Microchip secure elements into various LoRaWAN stacks",
       "Designed and implemented firmware updates over the air (bootloader and update client) for Microchip SAMR34 and STMicroelectronics STM32WL",
@@ -99,7 +105,11 @@ window.PROJECTS = [
     links: [
       { label: "genericnode.com", url: "https://www.genericnode.com" }
     ],
-    video: "",
+    video: [
+      { url: "https://youtu.be/aHVi-FglC4Y", label: "Getting started with the Generic Node (The Things Industries)" },
+      { url: "https://youtu.be/orhg0_kancg", label: "Deep dive: Generic Node firmware features (The Things Industries)" },
+      { url: "https://www.youtube.com/watch?v=HiVEFmhJD7g&t=470s", label: "Innovation Coffee (Arm Software Developers), from my introduction" }
+    ],
     images: [
       Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the Generic Node device" })
     ]
@@ -170,13 +180,13 @@ window.PROJECTS = [
   }
 
   ,{
-    id: "wims-ayn-ashyay",
-    title: "WIMS Ayn Ashya’y",
+    id: "wims-where-is-my-stuff",
+    title: "WIMS (Where Is My Stuff)",
     category: "Hackathon",
     dateLabel: "2015 · Cairo Maker Hackathon",
     tags: ["nRF24L01", "HC-05", "Bluetooth", "Low power"],
     blurb: "Low-cost wireless tags that remind you where your belongings are — 4th place at the Cairo Maker Hackathon.",
-    description: "WIMS (“Ayn Ashya’y”, Arabic for “where are my things”) is a set of low-cost, low-power wireless tags you attach to everyday belongings. Three transceiver modules talk to each other to keep track of the tags, alerting you with a sound or a phone notification when something is left behind. It placed 4th at the Cairo Maker Hackathon.",
+    description: "WIMS (short for “Where Is My Stuff”) is a set of low-cost, low-power wireless tags you attach to everyday belongings. Three transceiver modules talk to each other to keep track of the tags, alerting you with a sound or a phone notification when something is left behind. It placed 4th at the Cairo Maker Hackathon.",
     highlights: [
       "Used three wireless transceiver modules communicating with each other to track tagged belongings",
       "Kept the tags low-cost and low-power so they could run unattended on everyday items",
