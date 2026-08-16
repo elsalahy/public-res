@@ -97,6 +97,7 @@ window.PROJECTS = [
     highlights: [
       "Taken from reference design through to volume manufacturing, with 4,000 units produced",
       "Featured on Arm's Software Developers channel in the Innovation Coffee series",
+      "Featured on Microsoft's IoT Show, in an episode introducing LoRaWAN and The Things Network",
       "Built low-power LoRaWAN IoT reference designs in close collaboration with ARM, Semtech, Microchip and STMicroelectronics",
       "Integrated ATECC608A Microchip secure elements into various LoRaWAN stacks",
       "Designed and implemented firmware updates over the air (bootloader and update client) for Microchip SAMR34 and STMicroelectronics STM32WL",
@@ -104,7 +105,8 @@ window.PROJECTS = [
       "Integrated the board support package with multiple operating systems (Mbed OS, Azure RTOS (ThreadX), FreeRTOS)"
     ],
     links: [
-      { label: "genericnode.com", url: "https://www.genericnode.com" }
+      { label: "genericnode.com", url: "https://www.genericnode.com" },
+      { label: "Microsoft IoT Show episode", url: "https://learn.microsoft.com/en-us/shows/internet-of-things-show/introduction-to-lorawan-and-the-things-network" }
     ],
     video: [
       { url: "https://youtu.be/aHVi-FglC4Y", label: "Getting started with the Generic Node (The Things Industries)" },
