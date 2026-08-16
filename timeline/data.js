@@ -30,7 +30,10 @@ window.TIMELINE = [
       "Embedded Software Team Lead — Sep 2023 to present"
     ],
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo from your Q*Bird work" })
+      { thumb: "img/qbird/01-thumb.jpg", full: "img/qbird/01.jpg", alt: "The Q*Bird team gathered behind illuminated Q*BIRD letters at a company event" },
+      { thumb: "img/qbird/02-thumb.jpg", full: "img/qbird/02.jpg", alt: "Ahmed with colleagues at the Q*Bird stand at a quantum technology trade fair" },
+      { thumb: "img/qbird/03-thumb.jpg", full: "img/qbird/03.jpg", alt: "The Q*Bird team in company hoodies on the office terrace" },
+      { thumb: "img/qbird/04-thumb.jpg", full: "img/qbird/04.jpg", alt: "Full Q*Bird company group photo on the office stairs" }
     ]
   },
 
@@ -65,7 +68,8 @@ window.TIMELINE = [
       { thumb: "img/lightyear/10-thumb.jpg", full: "img/lightyear/10.jpg", alt: "Ahmed's journey at Lightyear" },
       { thumb: "img/lightyear/11-thumb.jpg", full: "img/lightyear/11.jpg", alt: "Ahmed's journey at Lightyear" },
       { thumb: "img/lightyear/12-thumb.jpg", full: "img/lightyear/12.jpg", alt: "Ahmed's journey at Lightyear" },
-      { thumb: "img/lightyear/13-thumb.jpg", full: "img/lightyear/13.jpg", alt: "Ahmed's journey at Lightyear" }
+      { thumb: "img/lightyear/13-thumb.jpg", full: "img/lightyear/13.jpg", alt: "Ahmed's journey at Lightyear" },
+      { thumb: "img/lightyear/14-thumb.jpg", full: "img/lightyear/14.jpg", alt: "Then and now — visiting a university solar car in 2018, and standing beside the Lightyear One in 2021" }
     ]
   },
 
@@ -86,7 +90,13 @@ window.TIMELINE = [
       "Ported the board support package across Mbed OS, Azure RTOS (ThreadX) and FreeRTOS"
     ],
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the Generic Node / TTN work" })
+      { thumb: "img/ttn-generic-node/01-thumb.jpg", full: "img/ttn-generic-node/01.jpg", alt: "Arm \"Innovation Coffee\" livestream announcement featuring the Generic Node board and Ahmed as a guest, April 2021" },
+      { thumb: "img/ttn-generic-node/02-thumb.jpg", full: "img/ttn-generic-node/02.jpg", alt: "The Things Conference 2021 speaker card — Ahmed Elsalahy, Embedded Developer at The Things Industries" },
+      { thumb: "img/ttn-generic-node/03-thumb.jpg", full: "img/ttn-generic-node/03.jpg", alt: "The Things Industries stand at The Things Conference" },
+      { thumb: "img/ttn-generic-node/04-thumb.jpg", full: "img/ttn-generic-node/04.jpg", alt: "Ahmed with colleagues by the main stage entrance at The Things Conference" },
+      { thumb: "img/ttn-generic-node/05-thumb.jpg", full: "img/ttn-generic-node/05.jpg", alt: "Ahmed with partners at The Things Conference, Semtech and Nordic Semiconductor stands behind" },
+      { thumb: "img/ttn-generic-node/06-thumb.jpg", full: "img/ttn-generic-node/06.jpg", alt: "Ahmed at the low-power energy testing stand at The Things Conference" },
+      { thumb: "img/ttn-generic-node/07-thumb.jpg", full: "img/ttn-generic-node/07.jpg", alt: "Ahmed and colleagues around a table on the conference floor" }
     ]
   },
 

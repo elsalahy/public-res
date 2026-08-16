@@ -77,7 +77,7 @@ window.PROJECTS = [
       "Supported the telematics team in delivering over-the-air software updates"
     ],
     links: [
-      { label: "Lightyear 0", url: "https://lightyear.one/lightyear-0" }
+      { label: "Lightyear 0 (Wikipedia)", url: "https://en.wikipedia.org/wiki/Lightyear_0" }
     ],
     video: "",
     images: [
@@ -205,12 +205,12 @@ window.PROJECTS = [
     title: "Raspberry Pi Controlled CNC Machine",
     category: "Graduation project",
     dateLabel: "2014 · B.Sc., Assiut University",
-    tags: ["PIC 18F4550", "Raspberry Pi", "SPI", "Udev Rules", "USB"],
+    tags: ["PIC 18F4550", "Raspberry Pi (BCM2835)", "SPI", "Udev Rules", "USB"],
     blurb: "Replaced the USB control interface of an industrial CNC machine, cutting production cost significantly.",
-    description: "My electrical engineering graduation project: replacing the proprietary USB interface of an industrial CNC machine with a Raspberry Pi and a PIC 18F4550, driving the machine over SPI. The replacement kept the machine fully functional while significantly reducing the cost of production.",
+    description: "My electrical engineering graduation project: replacing the proprietary USB interface of an industrial CNC machine with a Raspberry Pi (BCM2835) and a PIC 18F4550, driving the machine over SPI. The replacement kept the machine fully functional while significantly reducing the cost of production.",
     highlights: [
       "Replaced the USB interface on an industrial CNC machine, significantly reducing production cost",
-      "Drove the machine from a Raspberry Pi over SPI via a PIC 18F4550",
+      "Drove the machine from a Raspberry Pi (BCM2835) over SPI via a PIC 18F4550",
       "Wrote udev rules so the controller was recognised and mounted reliably on boot"
     ],
     links: [],

@@ -226,13 +226,34 @@ section .location {
   font-style: italic;
 }
 
-#profiles .item {
-  padding: 0;
+/* Full-width zero-height spacer: forces the following item onto a new flex
+   line, so the three contact rows stay grouped instead of wrapping wherever
+   the widths happen to fall. */
+#contact .row-break {
+  -webkit-flex-basis: 100%;
+  flex-basis: 100%;
+  height: 0;
+  margin: 0;
 }
 
-#header > #profiles,
-#header > #contact,
-#skills,
+/* Deep links to the two sub-pages, rendered as paths hanging off the domain
+   ("ahmedelsalahy.com /projects /timeline") so they still read as real URLs
+   in the printed PDF, where nothing is clickable. */
+#contact .site-links {
+  margin-left: 0.3em;
+  font-size: 0.85em;
+}
+
+#contact .site-links a + a {
+  margin-left: 0.45em;
+}
+
+#contact .site-links a::before {
+  content: "/";
+  color: #9fbdd1;
+}
+
+#contact,
 #languages,
 #interests {
   display: -webkit-box;
@@ -250,8 +271,66 @@ section .location {
   line-height: 1.5;
 }
 
-#header > div > div {
+#contact > div {
   margin-right: 1.2em;
+}
+
+/* Action buttons: a full-width row between the header and the summary.
+   clear:both drops it below the right-floated photo, so the pills get the
+   whole page width and keep their full size. */
+.header-actions {
+  display: -webkit-flex;
+  display: flex;
+  -webkit-flex-flow: row wrap;
+  flex-flow: row wrap;
+  clear: both;
+}
+
+/* The number is grouped for readability on screen, but selecting it out of the
+   PDF should yield a clean, paste-ready string — so print swaps in the
+   unspaced form. Only one of the two is ever visible. */
+.phone-print {
+  display: none;
+}
+
+/* Copy-to-clipboard affordance next to a contact value. Copies the compact
+   form (no spaces) so it pastes straight into a dialler or CRM. Swaps to a
+   tick for ~1.5s as confirmation. */
+.copy-btn {
+  margin-left: 0.4em;
+  padding: 0;
+  font-size: 0.9em;
+  color: #9fbdd1;
+  background: none;
+  border: none;
+  cursor: pointer;
+  vertical-align: baseline;
+}
+
+.copy-btn:hover {
+  color: #0095ff;
+}
+
+.copy-btn .copied-icon,
+.copy-btn.copied .copy-icon {
+  display: none;
+}
+
+.copy-btn.copied .copied-icon {
+  display: inline;
+  color: #2e9e5b;
+}
+
+.cv-note {
+  margin: 0.4rem 0 0 0;
+  font-size: 0.85rem;
+  font-style: italic;
+  color: #8a949c;
+}
+
+.cv-note .fas {
+  margin-right: 0.45em;
+  font-style: normal;
 }
 
 #header h1.name {
@@ -514,19 +593,83 @@ section .location {
 }
 
 #languages .item,
-#skills .item,
 #interests .item {
   width: 15em;
   padding: 0 0.5em 0.5em 0;
   border-bottom: none;
 }
 
+/* Skills: one row per category — label on the left, terms flowing on the
+   right. Terms are plain text, so a long entry wraps instead of being
+   clipped. Mobile stacks the label above its terms; the tablet media query
+   turns each row into a two-column flex row. */
+
 #skills .item {
-  width: 16em;
+  padding: 0.5em 0;
+  overflow: visible;
+  border-bottom: 1px solid #eaf1f6;
 }
 
-#skills .item .keywords {
-  width: 15em;
+#skills .item:last-of-type {
+  border-bottom: none;
+}
+
+#skills .name {
+  box-sizing: border-box;
+  margin: 0 0 0.1em 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #3e6d8e;
+}
+
+#skills .keywords {
+  margin: 0;
+  line-height: 1.6;
+}
+
+#skills .keywords li {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  font-size: 0.95rem;
+  line-height: inherit;
+  color: #40484f;
+  background: transparent;
+  border: none;
+  white-space: normal;
+}
+
+#skills .keywords li:hover {
+  background: transparent;
+}
+
+#skills .keywords li::after {
+  content: "\00a0\00b7 ";
+  color: #9fbdd1;
+}
+
+#skills .keywords li:last-of-type::after {
+  content: "";
+}
+
+#skills .domains .domain {
+  margin: 0 0 0.15em 0;
+}
+
+#skills .domains .domain:last-of-type {
+  margin-bottom: 0;
+}
+
+#skills .domain-name {
+  font-weight: 600;
+  color: #40484f;
+}
+
+#skills .domain .keywords {
+  display: inline;
 }
 
 /* Skill chart */
@@ -619,6 +762,24 @@ section .location {
     float: right;
     font-weight: 600;
     color: #000;
+  }
+  #skills .item {
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-flow: row nowrap;
+    flex-flow: row nowrap;
+  }
+  #skills .name {
+    -webkit-flex: 0 0 13.5rem;
+    flex: 0 0 13.5rem;
+    margin: 0;
+    padding-right: 1rem;
+  }
+  #skills .keywords,
+  #skills .domains {
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    min-width: 0;
   }
 }
 
@@ -724,8 +885,14 @@ button.timeline-link {
 }
 
 @media print {
-  .timeline-link {
+  .timeline-link,
+  .cv-note,
+  .copy-btn,
+  .phone-screen {
     display: none;
+  }
+  .phone-print {
+    display: inline;
   }
   #resume {
     margin: 0.1em;
@@ -746,6 +913,21 @@ button.timeline-link {
   .organization::before,
   .awarder::before {
     content: "at ";
+  }
+  /* The float that puts a date beside its title lives in the screen-only
+     breakpoints, which print never matches — so repeat it here, or every
+     date drops onto a line of its own in the PDF. */
+  .header-left {
+    float: left;
+    width: 78%;
+    word-break: normal;
+  }
+  .section header .date {
+    float: right;
+    padding: 0;
+    font-weight: 600;
+    color: #000;
+    text-align: right;
   }
   .main-summary {
     padding: 0;
@@ -798,8 +980,45 @@ button.timeline-link {
     font-weight: 600;
   }
   #skills .item {
-    width: calc(100% / 3);
+    display: -webkit-flex;
+    display: flex;
+    -webkit-flex-flow: row nowrap;
+    flex-flow: row nowrap;
+    width: auto;
+    padding: 0.1em 0;
+    border-bottom: none;
+  }
+  #skills .name {
+    -webkit-flex: 0 0 12.25rem;
+    flex: 0 0 12.25rem;
+    margin: 0;
+    padding-right: 0.6rem;
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+  #skills .keywords,
+  #skills .domains {
+    -webkit-flex: 1 1 auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    margin: 0;
+    line-height: 1.45;
+  }
+  #skills .domains .domain {
+    margin: 0;
+  }
+  #skills .domain-name {
+    font-size: 0.82rem;
+  }
+  #skills .keywords li {
+    font-size: 0.82rem;
+  }
+  #skills .keywords li::after {
     padding: 0;
+    content: "\00a0\00b7 ";
+  }
+  #skills .keywords li:last-of-type::after {
+    content: "";
   }
   .highlights {
     margin: 0.3em 0 0 0;
@@ -834,9 +1053,6 @@ button.timeline-link {
   .level .bar {
     display: none;
   }
-  #profiles .item {
-    padding: 0;
-  }
   .item.display {
     display: block;
     opacity: 1 !important;
@@ -865,63 +1081,79 @@ button.timeline-link {
     		</span>
 
 
+    		<!-- Three deliberate rows: personal attributes, direct contact, then
+    		     online presence. The .row-break spacers pin each break so the
+    		     flex wrap can't drift and orphan a single item. -->
     		<div id="contact">
-    			<div class="website">
-    				<span class="fas fa-external-link-alt"></span>
-    				<a target="_blank" href="https://ahmedelsalahy.com">ahmedelsalahy.com</a>
-    			</div>
-    			<div class="email">
-    				<span class="far fa-envelope"></span>
-    				<a href="mailto:elsalahy92@gmail.com">elsalahy92@gmail.com</a>
-    			</div>
-    			<div class="phone on-request">
-    				<span class="fas fa-mobile-alt"></span>
-    				<span>Phone available on request</span>
-    			</div>
     			<div class="nationality">
-    				<span class="fas fa-passport"></span>
+    				<span class="fas fa-flag"></span>
     				<span>Dutch citizen</span>
     			</div>
     			<div class="licence">
     				<span class="fas fa-id-card"></span>
     				<span>Driving licence B</span>
     			</div>
-    		</div>
 
-    		<div id="profiles">
-    			<div class="item">
-    				<div class="username">
-    					<span class="fab fa-detailed-digital-resume detailed-digital-resume social"></span>
-    					<span class="url">
-    						<a target="_blank" href="https://ahmedelsalahy.com"></a>
-    					</span>
-    				</div>
+    			<div class="row-break"></div>
+
+    			<div class="email">
+    				<span class="far fa-envelope"></span>
+    				<a href="mailto:elsalahy92@gmail.com">elsalahy92@gmail.com</a>
+    				<button type="button" class="copy-btn" title="Copy email address" aria-label="Copy email address" onclick="copyText(this, 'elsalahy92@gmail.com')">
+    					<span class="fas fa-copy copy-icon"></span>
+    					<span class="fas fa-check copied-icon"></span>
+    				</button>
     			</div>
-    			<div class="item">
-    				<div class="username">
-    					<span class="fab fa-linkedin linkedin social"></span>
-    					<span class="url">
-    						<a target="_blank" href="http://www.linkedin.com/in/elsalahy">elsalahy</a>
-    					</span>
-    				</div>
+    			<div class="phone">
+    				<span class="fas fa-mobile-alt"></span>
+    				<a href="tel:+31621319230"><span class="phone-screen">+31 6 2131 9230</span><span class="phone-print">+31621319230</span></a>
+    				<button type="button" class="copy-btn" title="Copy phone number" aria-label="Copy phone number" onclick="copyText(this, '+31621319230')">
+    					<span class="fas fa-copy copy-icon"></span>
+    					<span class="fas fa-check copied-icon"></span>
+    				</button>
     			</div>
-    			<div class="item">
-    				<div class="username">
-    					<span class="fab fa-github github social"></span>
-    					<span class="url">
-    						<a target="_blank" href="http://www.github.com/elsalahy">elsalahy</a>
-    					</span>
-    				</div>
+
+    			<div class="row-break"></div>
+
+    			<div class="website">
+    				<span class="fas fa-external-link-alt"></span>
+    				<a target="_blank" href="https://www.ahmedelsalahy.com/">ahmedelsalahy.com</a>
+    				<!-- Absolute on purpose: these are printed in the PDF, where a
+    				     relative href would bake in whatever origin it was printed
+    				     from (e.g. 127.0.0.1 during local preview). The nav buttons
+    				     below stay relative so local preview still works. -->
+    				<span class="site-links">
+    					<a target="_blank" href="https://www.ahmedelsalahy.com/projects/">projects</a>
+    					<a target="_blank" href="https://www.ahmedelsalahy.com/timeline/">timeline</a>
+    				</span>
+    			</div>
+    			<div class="profile">
+    				<span class="fab fa-linkedin linkedin social"></span>
+    				<a target="_blank" href="http://www.linkedin.com/in/elsalahy">elsalahy</a>
+    			</div>
+    			<div class="profile">
+    				<span class="fab fa-github github social"></span>
+    				<a target="_blank" href="http://www.github.com/elsalahy">elsalahy</a>
     			</div>
     		</div>
     	</header>
 
+    	<!-- Full-width row below the header: clears the floated photo, so the
+    	     pills keep their full size instead of competing for width. -->
+    	<div class="header-actions">
+    		<a class="timeline-link" href="timeline/"><span class="fas fa-stream"></span> View my career journey &rarr;</a>
+    		<a class="timeline-link alt" href="projects/"><span class="fas fa-folder-open"></span> Browse my projects &rarr;</a>
+    		<button type="button" class="timeline-link alt download-btn" onclick="downloadResume()"><span class="fas fa-file-pdf"></span> Download PDF</button>
+    	</div>
+
+    	<!-- Web-only cue: the links above are the interactive extras, so say
+    	     plainly that the conventional CV starts below. Hidden in print,
+    	     where the buttons are gone and "below" means nothing. -->
+    	<p class="cv-note"><span class="fas fa-arrow-down"></span>Full CV below</p>
+
     	<section class="section">
     		<section class="main-summary">
     			<div><p>Embedded systems engineer with more than ten years across automotive, IoT and quantum technology. I build bare-metal, embedded Linux and FPGA platforms for safety-critical and 24/7 systems, and carry them from first prototype through to volume production.</p></div>
-    			<a class="timeline-link" href="timeline/"><span class="fas fa-stream"></span> View my career journey &rarr;</a>
-    			<a class="timeline-link alt" href="projects/"><span class="fas fa-folder-open"></span> Browse my projects &rarr;</a>
-    			<button type="button" class="timeline-link alt download-btn" onclick="downloadResume()"><span class="fas fa-file-pdf"></span> Download PDF</button>
     		</section>
     	</section>
 
@@ -952,12 +1184,13 @@ button.timeline-link {
                       <li><p>Joined as the fifth person in the company alongside the three founders, and was promoted from Senior Embedded Software Engineer to Team Lead in Sep 2023</p></li>
                       <li><p>Lead and support a 3-engineer embedded team, owning architecture, planning and delivery across all of the company's product lines, and ran technical interviews as the company grew to 35 people</p></li>
                       <li><p>Set the embedded roadmap and built the software from the ground up for Q*Bird's first product, delivered to our launch customer, the Port of Rotterdam, on an ambitious MVP timeline; a foundation the company went on to scale, selling the system to customers across Europe</p></li>
-                      <li><p>Defined the shared architecture and the hardware/software design principles behind every Q*Bird product, built on Yocto, PetaLinux and Rust, including a lean RAM-based filesystem and kernel I wrote from the ground up</p></li>
+                      <li><p>Defined the shared architecture and the hardware/software design principles behind every Q*Bird product, built using Yocto and Rust, including a lean RAM-based filesystem and a systemd-based init system with a clean-cut kernel backed from source</p></li>
                       <li><p>Developed the 24/7 embedded Linux services that abstract the hardware and drive the RFSoC (10 GSPS DACs, 5 GSPS ADCs) and the optical chain, plus a Rust FPGA-to-ARM interface pairing real-time high-speed control with slower, smarter calibration logic</p></li>
-                      <li><p>Wrote the kernel drivers and the Rust user-space services (Tokio, Tonic, gRPC, Protocol Buffers), and designed and helped implement the firmware for the quantum optical switch, the single point of failure in every deployment</p></li>
+                      <li><p>Wrote the kernel drivers and the Rust user-space services (Tokio, Tonic, gRPC, Protocol Buffers) shared across all three product lines, and designed and helped implement the firmware for the quantum optical switch at the heart of every deployment</p></li>
                       <li><p>Wrote the SFP transceiver driver (SFF-8472 diagnostics over I2C), giving deployed systems live optical-link telemetry and alarms for signal loss and degraded links</p></li>
-                      <li><p>Built and still run the in-house Jenkins and Azure pipeline that runs hardware-in-the-loop tests across a &euro;100K+ fleet of boards</p></li>
+                      <li><p>Built and maintained in-house Jenkins and Azure pipeline that runs hardware-in-the-loop tests across a &euro;100K+ fleet of boards</p></li>
                       <li><p>Led the design of a high-speed Xilinx Zynq RF board on a &euro;150K R&amp;D budget, scaling production in Taiwan to 15 boards in the latest run and raising yield with hardware-in-the-loop validation on site</p></li>
+                      <li><p>Wrote the dedicated firmware used for CE certification testing, taking the company 3 product lines through to a successful CE mark</p></li>
                   </ul>
               </div>
             </section>
@@ -1009,6 +1242,7 @@ button.timeline-link {
                       <li><p>Designed and implemented firmware updates over the air (bootloader and update client) for Microchip SAMR34 and STMicroelectronics STM32WL</p></li>
                       <li><p>Designed and implemented OS and bare-metal compatible sensor drivers (qtouch, accelerometer, temperature, humidity and time-of-flight sensors)</p></li>
                       <li><p>Integrated our board support package with multiple operating systems (Mbed OS, Azure RTOS (ThreadX), FreeRTOS)</p></li>
+                      <li><p>Wrote the dedicated firmware used for CE certification testing, taking the Generic Node through to a successful CE mark</p></li>
                   </ul>
               </div>
             </section>
@@ -1044,13 +1278,13 @@ button.timeline-link {
       <header>
         <h2 class='section-title'>Featured Projects <span class="item-count">(3)</span></h2>
       </header>
-      <p class="section-note">Full write-ups, photos and links for every project below: <a target="_blank" href="https://ahmedelsalahy.com/projects/">ahmedelsalahy.com/projects</a></p>
+      <p class="section-note">Full write-ups, photos and links for every project below: <a target="_blank" href="https://www.ahmedelsalahy.com/projects/">ahmedelsalahy.com/projects</a></p>
       <section id="projects">
         <section class="project-item">
 
 
           <header class="clear">
-            <div class="position"><a target="_blank" href="https://ahmedelsalahy.com/projects/#falqon-series">Falqon Series (MQX4000, MQT4000, MQS4000)</a></div>
+            <div class="position"><a target="_blank" href="https://www.ahmedelsalahy.com/projects/#falqon-series">Falqon Series (MQX4000, MQT4000, MQS4000)</a></div>
             <div class="date">
                 <span class="startDate">2023</span>
                 <span class="endDate">- Current</span>
@@ -1079,9 +1313,9 @@ button.timeline-link {
           </header>
           <div class="item">
             <ul class="highlights">
-                <li><p><a target="_blank" href="https://ahmedelsalahy.com/projects/#lightyear-zero-inverter">Lightyear Zero inverter</a> (2021 &ndash; 2023): CAN, UDS diagnostics, AUTOSAR functional safety and firmware updates</p></li>
-                <li><p><a target="_blank" href="https://ahmedelsalahy.com/projects/#generic-node">Generic Node</a> (2019 &ndash; 2021): open-source LoRaWAN device with ARM, Semtech, Microchip and ST; 4,000 units shipped</p></li>
-                <li><p>Valeo ADAS (2015 &ndash; 2017): <a target="_blank" href="https://ahmedelsalahy.com/projects/#valeo-hil-test-bench">HIL test benches</a> for GM, Audi and Daimler; <a target="_blank" href="https://ahmedelsalahy.com/projects/#valeo-radar-sensor">radar validation</a> for Geely and Volvo</p></li>
+                <li><p><a target="_blank" href="https://www.ahmedelsalahy.com/projects/#lightyear-zero-inverter">Lightyear Zero inverter</a> (2021 &ndash; 2023): CAN, UDS diagnostics, AUTOSAR functional safety and firmware updates</p></li>
+                <li><p><a target="_blank" href="https://www.ahmedelsalahy.com/projects/#generic-node">Generic Node</a> (2019 &ndash; 2021): open-source LoRaWAN device with ARM, Semtech, Microchip and ST; 4,000 units shipped</p></li>
+                <li><p>Valeo ADAS (2015 &ndash; 2017): <a target="_blank" href="https://www.ahmedelsalahy.com/projects/#valeo-hil-test-bench">HIL test benches</a> for GM, Audi and Daimler; <a target="_blank" href="https://www.ahmedelsalahy.com/projects/#valeo-radar-sensor">radar validation</a> for Geely and Volvo</p></li>
             </ul>
           </div>
         </section>
@@ -1097,9 +1331,9 @@ button.timeline-link {
           </header>
           <div class="item">
             <ul class="highlights">
-                <li><p><a target="_blank" href="https://ahmedelsalahy.com/projects/#wall-e-autonomous-vehicle">Autonomous vehicle concept (WALL-E)</a>, ITI graduation project, 2015: robotics, vision and sensor fusion</p></li>
-                <li><p><a target="_blank" href="https://ahmedelsalahy.com/projects/#wims-where-is-my-stuff">WIMS (Where Is My Stuff)</a>, Cairo Maker Hackathon, 2015: low-power wireless tags for tracking belongings; 4th place</p></li>
-                <li><p><a target="_blank" href="https://ahmedelsalahy.com/projects/#raspberry-pi-cnc">Raspberry Pi controlled CNC machine</a>, B.Sc. project, 2014: replaced the USB interface, cutting cost</p></li>
+                <li><p><a target="_blank" href="https://www.ahmedelsalahy.com/projects/#wall-e-autonomous-vehicle">Autonomous vehicle concept (WALL-E)</a>, ITI graduation project, 2015: robotics, vision and sensor fusion</p></li>
+                <li><p><a target="_blank" href="https://www.ahmedelsalahy.com/projects/#wims-where-is-my-stuff">WIMS (Where Is My Stuff)</a>, Cairo Maker Hackathon, 2015: low-power wireless tags for tracking belongings; 4th place</p></li>
+                <li><p><a target="_blank" href="https://www.ahmedelsalahy.com/projects/#raspberry-pi-cnc">Raspberry Pi controlled CNC machine</a>, B.Sc. project, 2014: replaced the USB interface, cutting cost</p></li>
             </ul>
           </div>
         </section>
@@ -1125,12 +1359,9 @@ button.timeline-link {
     		</div>
     		<div class="item">
     			<h3 class="name">
-    				SW Stacks
+    				Runtimes &amp; Frameworks
     			</h3>
     			 			<ul class="keywords">
-    				<li>Embedded Linux</li>
-    				<li>Yocto</li>
-    				<li>PetaLinux</li>
     				<li>Tokio</li>
     				<li>gRPC, Protocol Buffers</li>
     				<li>FreeRTOS</li>
@@ -1141,23 +1372,28 @@ button.timeline-link {
     		</div>
     		<div class="item">
     			<h3 class="name">
-    				Architectures
+    				Architecture &amp; Modeling
     			</h3>
-    			 			<ul class="keywords">
-    				<li>Xilinx Zynq UltraScale+ RFSoC, Zynq-7000, Spartan 6A</li>
-    				<li>Microchip SmartFusion2</li>
-    				<li>MicroBlaze</li>
-    				<li>ARM: STM32WL, SAMR34</li>
-    				<li>ARM: AM3358 (BeagleBone Black)</li>
-    				<li>ARM: BCM2835 (Raspberry Pi)</li>
-    				<li>ARM: TM4C123</li>
-    				<li>PIC: 16F877A, 18F4550</li>
-    				<li>ATmega: 16, 32, 328p, 2560</li>
+    			<ul class="keywords">
+    				<li>C4 model</li>
+    				<li>PlantUML</li>
+    				<li>Mermaid</li>
+    				<li>MATLAB, Simulink</li>
     			</ul>
     		</div>
     		<div class="item">
     			<h3 class="name">
-    				Serial Communication
+    				Processors &amp; FPGAs
+    			</h3>
+    			 			<ul class="keywords">
+    				<li>Xilinx: Zynq UltraScale+ RFSoC, Zynq-7000, Spartan 6A, MicroBlaze</li>
+    				<li>Microchip: SmartFusion2 SoC FPGA, PIC 16F877A/18F4550, ATmega 16/32/328p/2560</li>
+    				<li>ARM: STM32WL, SAMR34, BCM2712 (RPi 5), RP2040 (RPi Pico), TM4C123 (Tiva c launchpad), AM3358 (BeagleBone Black)</li>
+    			</ul>
+    		</div>
+    		<div class="item">
+    			<h3 class="name">
+    				Buses &amp; Interfaces
     			</h3>
     			 			<ul class="keywords">
     				<li>UART (RS-232, RS-485)</li>
@@ -1170,82 +1406,92 @@ button.timeline-link {
     		</div>
     		<div class="item">
     			<h3 class="name">
-    				Tools
+    				Tools &amp; Workflow
     			</h3>
     			 			<ul class="keywords">
-    				<li>JTAG, SWD</li>
     				<li>Version Control (SVN, GIT)</li>
+    				<li>Yocto</li>
+    				<li>PetaLinux</li>
+    				<li>Buildroot</li>
     				<li>CMake</li>
     				<li>Ninja</li>
-    				<li>Make</li>
     				<li>Docker</li>
     				<li>Jenkins</li>
     				<li>Azure Pipelines</li>
     				<li>CircleCI</li>
     				<li>Clang, LLVM</li>
-    				<li>Google Test</li>
     				<li>Visual Studio Code</li>
     				<li>Eclipse</li>
     				<li>Xilinx (ISE, Vivado) Design Suites</li>
     				<li>Libero SoC</li>
-    				<li>Cadence PCB Design</li>
     				<li>KiCad</li>
     				<li>DOORS</li>
     				<li>Jama</li>
-    				<li>Jira, Confluence</li>
     				<li>iPerf3</li>
+    				<li>Wireshark</li>
+    				<li>Busmaster</li>
+    				<li>Gerrit</li>
+    				<li>Jira, Confluence, Bitbucket</li>
     			</ul>
     		</div>
     		<div class="item">
     			<h3 class="name">
-    				Automotive
+    				Lab &amp; Instrumentation
     			</h3>
-    			 			<ul class="keywords">
-    				<li>UDS (ISO 14229)</li>
-    				<li>CAN TP (ISO 15765)</li>
-    				<li>AUTOSAR</li>
-    				<li>Functional Safety</li>
-    				<li>HIL testing</li>
-    				<li>Vector CANoe</li>
-    				<li>FIBEX</li>
-    				<li>DBC, ARXML</li>
+    			<ul class="keywords">
+    				<li>Teledyne LeCroy WaveMaster (16 GHz, 80 GS/s)</li>
+    				<li>Saleae Logic</li>
+    				<li>Segger J-Link Pro</li>
     			</ul>
     		</div>
     		<div class="item">
     			<h3 class="name">
-    				Optical &amp; Photonics
+    				Domains &amp; Standards
     			</h3>
-    			 			<ul class="keywords">
-    				<li>SFP transceivers (SFF-8472 DDM)</li>
-    				<li>Optical-chain calibration</li>
-    				<li>Laser-diode and bias control</li>
-    				<li>High-speed DAC/ADC (GSPS)</li>
-    			</ul>
-    		</div>
-    		<div class="item">
-    			<h3 class="name">
-    				Robotics &amp; Vision
-    			</h3>
-    			 			<ul class="keywords">
-    				<li>SLAM</li>
-    				<li>OpenCV</li>
-    				<li>Sensor fusion</li>
-    			</ul>
-    		</div>
-    		<div class="item">
-    			<h3 class="name">
-    				IoT
-    			</h3>
-    			 			<ul class="keywords">
-    				<li>LoRaWAN</li>
-    				<li>MQTT</li>
-    				<li>Bluetooth</li>
-    				<li>nRF24L01</li>
-    				<li>FUOTA</li>
-    				<li>AES, ECDSA, mTLS</li>
-    				<li>Ethernet (TCP, UDP)</li>
-    				<li>IETF SUIT Manifest</li>
-    			</ul>
+    			<div class="domains">
+    				<div class="domain">
+    					<span class="domain-name">Optical &amp; Photonics:</span>
+    					<ul class="keywords">
+    						<li>SFP transceivers (SFF-8472 DDM)</li>
+    						<li>Optical-chain calibration</li>
+    						<li>Laser-diode and bias control</li>
+    						<li>High-speed DAC/ADC (GSPS)</li>
+    					</ul>
+    				</div>
+    				<div class="domain">
+    					<span class="domain-name">Automotive:</span>
+    					<ul class="keywords">
+    						<li>UDS (ISO 14229)</li>
+    						<li>CAN TP (ISO 15765)</li>
+    						<li>AUTOSAR</li>
+    						<li>Functional Safety</li>
+    						<li>HIL testing</li>
+    						<li>Vector CANoe</li>
+    						<li>FIBEX</li>
+    						<li>DBC, ARXML</li>
+    					</ul>
+    				</div>
+    				<div class="domain">
+    					<span class="domain-name">IoT:</span>
+    					<ul class="keywords">
+    						<li>LoRaWAN</li>
+    						<li>MQTT</li>
+    						<li>Bluetooth</li>
+    						<li>FUOTA</li>
+    						<li>AES, ECDSA, mTLS</li>
+    						<li>Ethernet (TCP, UDP)</li>
+    						<li>IETF SUIT Manifest</li>
+    					</ul>
+    				</div>
+    				<div class="domain">
+    					<span class="domain-name">Robotics &amp; Vision:</span>
+    					<ul class="keywords">
+    						<li>SLAM</li>
+    						<li>OpenCV</li>
+    						<li>Sensor fusion</li>
+    					</ul>
+    				</div>
+    			</div>
     		</div>
     	</section>
     </section>
@@ -1394,7 +1640,7 @@ button.timeline-link {
 
           <div class="item">
             <span class="website">
-              <a target="_blank" href="https://bootlin.com/doc/training/certificates/2024/linux-kernel/ahmed-elsalahy-61cdafd82b8189f3f5470c9ceff6ed8e41889f33/">Verify certificate at bootlin.com</a>
+              <a target="_blank" href="https://bootlin.com/doc/training/certificates/2024/linux-kernel/ahmed-elsalahy-61cdafd82b8189f3f5470c9ceff6ed8e41889f33/">Certificate URL hosted at bootlin.com</a>
             </span>
           </div>
         </section>
@@ -1440,6 +1686,46 @@ button.timeline-link {
     </section>
 
     <script>
+      // Copy a contact value to the clipboard and flash a tick on the button.
+      // navigator.clipboard needs a secure context — fine on https and on
+      // localhost — so fall back to a throwaway textarea + execCommand for
+      // anything older or served over plain http.
+      function copyText(btn, value) {
+        // Stash the button's own label on first use, so restoring it after the
+        // "Copied" flash works for any field and survives rapid re-clicks.
+        var label = btn.getAttribute("data-label") || btn.getAttribute("title");
+        btn.setAttribute("data-label", label);
+        function flash() {
+          btn.classList.add("copied");
+          btn.setAttribute("title", "Copied");
+          setTimeout(function () {
+            btn.classList.remove("copied");
+            btn.setAttribute("title", label);
+          }, 1500);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(value).then(flash, fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var el = document.createElement("textarea");
+          el.value = value;
+          el.setAttribute("readonly", "");
+          el.style.position = "absolute";
+          el.style.left = "-9999px";
+          document.body.appendChild(el);
+          el.select();
+          try {
+            document.execCommand("copy");
+            flash();
+          } catch (e) {
+            /* clipboard unavailable — the number is still selectable by hand */
+          }
+          document.body.removeChild(el);
+        }
+      }
+
       // "Download PDF" button: opens the browser's print dialog (Save as PDF),
       // reusing the @media print stylesheet so the PDF matches the site.
       // Temporarily swaps the document title so the suggested filename is nice,
