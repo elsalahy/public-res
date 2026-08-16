@@ -101,38 +101,43 @@ window.TIMELINE = [
   },
 
   {
-    id: "msc-turku",
-    title: "MSc, Embedded Computing",
-    org: "University of Turku (UTU), Finland",
-    dateLabel: "2018 – 2019",
+    id: "msc-eit-digital",
+    title: "MSc, Embedded Systems — EIT Digital double degree",
+    org: "TU Berlin, Germany & University of Turku, Finland",
+    dateLabel: "2017 – 2019",
     sortKey: 2018.6,
     domain: "academia",
-    blurb: "Second half of the EIT Digital double-degree master's.",
-    description: "The University of Turku half of a two-university double-degree master's in embedded systems. Add your favourite courses, the thesis topic, and project work here.",
+    blurb: "A two-year, two-university master's across Berlin and Turku, graduating with a degree from each.",
+    description: "The EIT Digital Master School double degree in embedded systems: the first year at TU Berlin, the second at the University of Turku, ending with a separate MSc from each university.",
     achievements: [
-      "Graduated with grade 3.53",
-      "TODO: thesis topic / standout project"
+      "TU Berlin (2017 – 2018), MSc Embedded Systems (ICT Innovation) — graduated with grade 2.72",
+      "University of Turku (2018 – 2019), MSc Embedded Computing — graduated with grade 3.53",
+      "Master's thesis — Firmware Development of a LoRaWAN Multi-Sensor Generic Node: an Industrial IoT Empirical Study"
     ],
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo from Turku" })
-    ]
-  },
-
-  {
-    id: "msc-tu-berlin",
-    title: "MSc, Embedded Systems (ICT Innovation)",
-    org: "Technical University of Berlin (TUB), Germany",
-    dateLabel: "2017 – 2018",
-    sortKey: 2017.6,
-    domain: "academia",
-    blurb: "First half of the EIT Digital double-degree master's.",
-    description: "The TU Berlin half of the double-degree master's. Add the courses, projects, and any TUB/EIT Digital highlights here.",
-    achievements: [
-      "Graduated with grade 2.72",
-      "TODO: standout project / coursework"
-    ],
-    images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo from TU Berlin" })
+      { thumb: "img/msc-eit-digital/01-thumb.jpg", full: "img/msc-eit-digital/01.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/02-thumb.jpg", full: "img/msc-eit-digital/02.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/03-thumb.jpg", full: "img/msc-eit-digital/03.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/04-thumb.jpg", full: "img/msc-eit-digital/04.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/05-thumb.jpg", full: "img/msc-eit-digital/05.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/06-thumb.jpg", full: "img/msc-eit-digital/06.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/07-thumb.jpg", full: "img/msc-eit-digital/07.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/08-thumb.jpg", full: "img/msc-eit-digital/08.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/09-thumb.jpg", full: "img/msc-eit-digital/09.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/10-thumb.jpg", full: "img/msc-eit-digital/10.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/11-thumb.jpg", full: "img/msc-eit-digital/11.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/12-thumb.jpg", full: "img/msc-eit-digital/12.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/13-thumb.jpg", full: "img/msc-eit-digital/13.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/14-thumb.jpg", full: "img/msc-eit-digital/14.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/15-thumb.jpg", full: "img/msc-eit-digital/15.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/16-thumb.jpg", full: "img/msc-eit-digital/16.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/17-thumb.jpg", full: "img/msc-eit-digital/17.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/18-thumb.jpg", full: "img/msc-eit-digital/18.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/19-thumb.jpg", full: "img/msc-eit-digital/19.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/20-thumb.jpg", full: "img/msc-eit-digital/20.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/21-thumb.jpg", full: "img/msc-eit-digital/21.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/22-thumb.jpg", full: "img/msc-eit-digital/22.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/23-thumb.jpg", full: "img/msc-eit-digital/23.jpg", alt: "" }
     ]
   },
 
@@ -153,7 +158,16 @@ window.TIMELINE = [
       "Developed quad-core-compatible firmware (~30% performance gain)"
     ],
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo from your Valeo work" })
+      { thumb: "img/valeo/01-thumb.jpg", full: "img/valeo/01.jpg", alt: "" },
+      { thumb: "img/valeo/02-thumb.jpg", full: "img/valeo/02.jpg", alt: "" },
+      { thumb: "img/valeo/03-thumb.jpg", full: "img/valeo/03.jpg", alt: "" },
+      { thumb: "img/valeo/04-thumb.jpg", full: "img/valeo/04.jpg", alt: "" },
+      { thumb: "img/valeo/05-thumb.jpg", full: "img/valeo/05.jpg", alt: "" },
+      { thumb: "img/valeo/06-thumb.jpg", full: "img/valeo/06.jpg", alt: "" },
+      { thumb: "img/valeo/07-thumb.jpg", full: "img/valeo/07.jpg", alt: "" },
+      { thumb: "img/valeo/08-thumb.jpg", full: "img/valeo/08.jpg", alt: "" },
+      { thumb: "img/valeo/09-thumb.jpg", full: "img/valeo/09.jpg", alt: "" },
+      { thumb: "img/valeo/10-thumb.jpg", full: "img/valeo/10.jpg", alt: "" }
     ]
   },
 
@@ -172,7 +186,16 @@ window.TIMELINE = [
       "Raspberry-Pi-controlled CNC machine (B.Sc. graduation) — replaced the USB interface to cut production cost"
     ],
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo from your early projects" })
+      { thumb: "img/foundations/01-thumb.jpg", full: "img/foundations/01.jpg",
+        alt: "My student desk in 2013 — a laptop wired to three mismatched monitors, where the early projects were built" },
+      { thumb: "img/foundations/02-thumb.jpg", full: "img/foundations/02.jpg", alt: "" },
+      { thumb: "img/foundations/03-thumb.jpg", full: "img/foundations/03.jpg", alt: "" },
+      { thumb: "img/foundations/04-thumb.jpg", full: "img/foundations/04.jpg", alt: "" },
+      { thumb: "img/foundations/05-thumb.jpg", full: "img/foundations/05.jpg", alt: "" },
+      { thumb: "img/foundations/06-thumb.jpg", full: "img/foundations/06.jpg", alt: "" },
+      { thumb: "img/foundations/07-thumb.jpg", full: "img/foundations/07.jpg", alt: "" },
+      { thumb: "img/foundations/08-thumb.jpg", full: "img/foundations/08.jpg", alt: "" },
+      { thumb: "img/foundations/09-thumb.jpg", full: "img/foundations/09.jpg", alt: "" }
     ]
   }
 

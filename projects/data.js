@@ -48,7 +48,8 @@ window.PROJECTS = [
       "MQT4000 User Node: designed a microservice calibration system for precise, real-time control of multiple high-speed DACs and ADCs, with coordinated control of the laser",
       "MQS4000 Optical Switch: designed and implemented a high-density optical-splice path switcher driven over an Ethernet interface",
       "Shared platform: one architecture and design language across the line, with kernel drivers and Rust services on Tokio, Tonic, gRPC and Protocol Buffers",
-      "Link monitoring: an SFP transceiver driver built on the SFF-8472 digital diagnostics interface over I2C, reading optical power and transceiver health straight from the module so deployed systems raise alarms on signal loss or a degrading link instead of failing silently"
+      "Link monitoring: an SFP transceiver driver built on the SFF-8472 digital diagnostics interface over I2C, reading optical power and transceiver health straight from the module so deployed systems raise alarms on signal loss or a degrading link instead of failing silently",
+      "Distributed clock: drivers for the LMK04828B jitter cleaner and LMX2594 PLL/synthesizer, aligning clocks across systems so Q*Bird's patented distributed-clock scheme stays stable in 24/7 operation"
     ],
     links: [
       { label: "Q*Bird products", url: "https://www.q-bird.com/products/" }
