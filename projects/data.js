@@ -183,27 +183,6 @@ window.PROJECTS = [
   }
 
   ,{
-    id: "wims-where-is-my-stuff",
-    title: "WIMS (Where Is My Stuff)",
-    category: "Hackathon",
-    dateLabel: "2015 · Cairo Maker Hackathon",
-    tags: ["nRF24L01", "HC-05", "Bluetooth", "Low power"],
-    blurb: "Low-cost wireless tags that remind you where your belongings are — 4th place at the Cairo Maker Hackathon.",
-    description: "WIMS (short for “Where Is My Stuff”) is a set of low-cost, low-power wireless tags you attach to everyday belongings. Three transceiver modules talk to each other to keep track of the tags, alerting you with a sound or a phone notification when something is left behind. It placed 4th at the Cairo Maker Hackathon.",
-    highlights: [
-      "Used three wireless transceiver modules communicating with each other to track tagged belongings",
-      "Kept the tags low-cost and low-power so they could run unattended on everyday items",
-      "Alerted the user by sounding an alarm or notifying them on mobile over Bluetooth",
-      "4th place, Cairo Maker Hackathon (2015)"
-    ],
-    links: [],
-    video: "",
-    images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the WIMS tags or the hackathon" })
-    ]
-  }
-
-  ,{
     id: "raspberry-pi-cnc",
     title: "Raspberry Pi Controlled CNC Machine",
     category: "Graduation project",
