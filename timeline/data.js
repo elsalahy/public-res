@@ -33,7 +33,21 @@ window.TIMELINE = [
       { thumb: "img/qbird/01-thumb.jpg", full: "img/qbird/01.jpg", alt: "The Q*Bird team gathered behind illuminated Q*BIRD letters at a company event" },
       { thumb: "img/qbird/02-thumb.jpg", full: "img/qbird/02.jpg", alt: "Ahmed with colleagues at the Q*Bird stand at a quantum technology trade fair" },
       { thumb: "img/qbird/03-thumb.jpg", full: "img/qbird/03.jpg", alt: "The Q*Bird team in company hoodies on the office terrace" },
-      { thumb: "img/qbird/04-thumb.jpg", full: "img/qbird/04.jpg", alt: "Full Q*Bird company group photo on the office stairs" }
+      { thumb: "img/qbird/04-thumb.jpg", full: "img/qbird/04.jpg", alt: "Full Q*Bird company group photo on the office stairs" },
+      // Added in EXIF capture order (Feb 2023 → Nov 2025); the last two carry no
+      // date metadata, so they sit at the end. Alt text still to be written.
+      { thumb: "img/qbird/05-thumb.jpg", full: "img/qbird/05.jpg", alt: "" },
+      { thumb: "img/qbird/06-thumb.jpg", full: "img/qbird/06.jpg", alt: "" },
+      { thumb: "img/qbird/07-thumb.jpg", full: "img/qbird/07.jpg", alt: "" },
+      { thumb: "img/qbird/08-thumb.jpg", full: "img/qbird/08.jpg", alt: "" },
+      { thumb: "img/qbird/09-thumb.jpg", full: "img/qbird/09.jpg", alt: "" },
+      { thumb: "img/qbird/10-thumb.jpg", full: "img/qbird/10.jpg", alt: "" },
+      { thumb: "img/qbird/11-thumb.jpg", full: "img/qbird/11.jpg", alt: "" },
+      { thumb: "img/qbird/12-thumb.jpg", full: "img/qbird/12.jpg", alt: "" },
+      { thumb: "img/qbird/13-thumb.jpg", full: "img/qbird/13.jpg", alt: "" },
+      { thumb: "img/qbird/14-thumb.jpg", full: "img/qbird/14.jpg", alt: "" },
+      { thumb: "img/qbird/15-thumb.jpg", full: "img/qbird/15.jpg", alt: "" },
+      { thumb: "img/qbird/16-thumb.jpg", full: "img/qbird/16.jpg", alt: "" }
     ]
   },
 
@@ -90,13 +104,35 @@ window.TIMELINE = [
       "Ported the board support package across Mbed OS, Azure RTOS (ThreadX) and FreeRTOS"
     ],
     images: [
-      { thumb: "img/ttn-generic-node/01-thumb.jpg", full: "img/ttn-generic-node/01.jpg", alt: "Arm \"Innovation Coffee\" livestream announcement featuring the Generic Node board and Ahmed as a guest, April 2021" },
-      { thumb: "img/ttn-generic-node/02-thumb.jpg", full: "img/ttn-generic-node/02.jpg", alt: "The Things Conference 2021 speaker card — Ahmed Elsalahy, Embedded Developer at The Things Industries" },
-      { thumb: "img/ttn-generic-node/03-thumb.jpg", full: "img/ttn-generic-node/03.jpg", alt: "The Things Industries stand at The Things Conference" },
-      { thumb: "img/ttn-generic-node/04-thumb.jpg", full: "img/ttn-generic-node/04.jpg", alt: "Ahmed with colleagues by the main stage entrance at The Things Conference" },
-      { thumb: "img/ttn-generic-node/05-thumb.jpg", full: "img/ttn-generic-node/05.jpg", alt: "Ahmed with partners at The Things Conference, Semtech and Nordic Semiconductor stands behind" },
-      { thumb: "img/ttn-generic-node/06-thumb.jpg", full: "img/ttn-generic-node/06.jpg", alt: "Ahmed at the low-power energy testing stand at The Things Conference" },
-      { thumb: "img/ttn-generic-node/07-thumb.jpg", full: "img/ttn-generic-node/07.jpg", alt: "Ahmed and colleagues around a table on the conference floor" }
+      // Earlier TTI photos (predate the conference set below) — alt text still to be written.
+      { thumb: "img/ttn-generic-node/15-thumb.jpg", full: "img/ttn-generic-node/15.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/01-thumb.jpg", full: "img/ttn-generic-node/01.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/02-thumb.jpg", full: "img/ttn-generic-node/02.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/03-thumb.jpg", full: "img/ttn-generic-node/03.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/04-thumb.jpg", full: "img/ttn-generic-node/04.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/05-thumb.jpg", full: "img/ttn-generic-node/05.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/06-thumb.jpg", full: "img/ttn-generic-node/06.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/07-thumb.jpg", full: "img/ttn-generic-node/07.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/08-thumb.jpg", full: "img/ttn-generic-node/08.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/09-thumb.jpg", full: "img/ttn-generic-node/09.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/10-thumb.jpg", full: "img/ttn-generic-node/10.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/11-thumb.jpg", full: "img/ttn-generic-node/11.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/12-thumb.jpg", full: "img/ttn-generic-node/12.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/13-thumb.jpg", full: "img/ttn-generic-node/13.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/14-thumb.jpg", full: "img/ttn-generic-node/14.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/16-thumb.jpg", full: "img/ttn-generic-node/16.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/17-thumb.jpg", full: "img/ttn-generic-node/17.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/18-thumb.jpg", full: "img/ttn-generic-node/18.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/19-thumb.jpg", full: "img/ttn-generic-node/19.jpg", alt: "" },
+      { thumb: "img/ttn-generic-node/20-thumb.jpg", full: "img/ttn-generic-node/20.jpg", alt: "" },
+      // The Things Conference / Arm Innovation Coffee set — previously 01-07.
+      { thumb: "img/ttn-generic-node/21-thumb.jpg", full: "img/ttn-generic-node/21.jpg", alt: "Arm \"Innovation Coffee\" livestream announcement featuring the Generic Node board and Ahmed as a guest, April 2021" },
+      { thumb: "img/ttn-generic-node/22-thumb.jpg", full: "img/ttn-generic-node/22.jpg", alt: "The Things Conference 2021 speaker card — Ahmed Elsalahy, Embedded Developer at The Things Industries" },
+      { thumb: "img/ttn-generic-node/23-thumb.jpg", full: "img/ttn-generic-node/23.jpg", alt: "The Things Industries stand at The Things Conference" },
+      { thumb: "img/ttn-generic-node/24-thumb.jpg", full: "img/ttn-generic-node/24.jpg", alt: "Ahmed with colleagues by the main stage entrance at The Things Conference" },
+      { thumb: "img/ttn-generic-node/25-thumb.jpg", full: "img/ttn-generic-node/25.jpg", alt: "Ahmed with partners at The Things Conference, Semtech and Nordic Semiconductor stands behind" },
+      { thumb: "img/ttn-generic-node/26-thumb.jpg", full: "img/ttn-generic-node/26.jpg", alt: "Ahmed at the low-power energy testing stand at The Things Conference" },
+      { thumb: "img/ttn-generic-node/27-thumb.jpg", full: "img/ttn-generic-node/27.jpg", alt: "Ahmed and colleagues around a table on the conference floor" }
     ]
   },
 
@@ -115,8 +151,8 @@ window.TIMELINE = [
       "Master's thesis — Firmware Development of a LoRaWAN Multi-Sensor Generic Node: an Industrial IoT Empirical Study"
     ],
     images: [
-      { thumb: "img/msc-eit-digital/01-thumb.jpg", full: "img/msc-eit-digital/01.jpg", alt: "" },
       { thumb: "img/msc-eit-digital/02-thumb.jpg", full: "img/msc-eit-digital/02.jpg", alt: "" },
+      { thumb: "img/msc-eit-digital/01-thumb.jpg", full: "img/msc-eit-digital/01.jpg", alt: "" },
       { thumb: "img/msc-eit-digital/03-thumb.jpg", full: "img/msc-eit-digital/03.jpg", alt: "" },
       { thumb: "img/msc-eit-digital/04-thumb.jpg", full: "img/msc-eit-digital/04.jpg", alt: "" },
       { thumb: "img/msc-eit-digital/05-thumb.jpg", full: "img/msc-eit-digital/05.jpg", alt: "" },
@@ -186,13 +222,12 @@ window.TIMELINE = [
       "Raspberry-Pi-controlled CNC machine (B.Sc. graduation) — replaced the USB interface to cut production cost"
     ],
     images: [
-      { thumb: "img/foundations/01-thumb.jpg", full: "img/foundations/01.jpg",
-        alt: "My student desk in 2013 — a laptop wired to three mismatched monitors, where the early projects were built" },
+      { thumb: "img/foundations/06-thumb.jpg", full: "img/foundations/06.jpg", alt: "" },
+      { thumb: "img/foundations/01-thumb.jpg", full: "img/foundations/01.jpg", alt: "My student desk in 2013 — a laptop wired to three mismatched monitors, where the early projects were built" },
       { thumb: "img/foundations/02-thumb.jpg", full: "img/foundations/02.jpg", alt: "" },
       { thumb: "img/foundations/03-thumb.jpg", full: "img/foundations/03.jpg", alt: "" },
       { thumb: "img/foundations/04-thumb.jpg", full: "img/foundations/04.jpg", alt: "" },
       { thumb: "img/foundations/05-thumb.jpg", full: "img/foundations/05.jpg", alt: "" },
-      { thumb: "img/foundations/06-thumb.jpg", full: "img/foundations/06.jpg", alt: "" },
       { thumb: "img/foundations/07-thumb.jpg", full: "img/foundations/07.jpg", alt: "" },
       { thumb: "img/foundations/08-thumb.jpg", full: "img/foundations/08.jpg", alt: "" },
       { thumb: "img/foundations/09-thumb.jpg", full: "img/foundations/09.jpg", alt: "" }
