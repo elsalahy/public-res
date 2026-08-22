@@ -26,6 +26,14 @@ There is no build or deploy command. Committing and pushing to `origin/master`
 publishes the site — GitHub Pages serves `index.html` from `master`
 automatically. Changes are typically live within a minute or two.
 
+**Do NOT push. For now, pushing is the owner's job.** Because a push goes live
+on the public site instantly, the owner wants to review commits before they
+publish. `git push` is denied in `.claude/settings.local.json`; do not try to
+work around it (no `gh` API pushes, no changing the remote, no temporary
+allow rules). Commit, then stop and tell the owner what is waiting to be
+pushed. Revisit this only when the owner explicitly says pushing is allowed
+again.
+
 ## Remote-update workflow (vacation mode)
 
 The owner is away and will request edits remotely. When asked to make a change:
@@ -34,13 +42,14 @@ The owner is away and will request edits remotely. When asked to make a change:
 2. Verify the HTML is still well-formed — match the surrounding indentation and
    inline-CSS style. Keep the change scoped; don't reformat unrelated markup.
 3. Commit with a clear message describing the change.
-4. **Push to `origin/master`** — this is the deploy step, so always push unless
-   told otherwise. The repo's remote is `git@github.com:elsalahy/public-res.git`.
-5. Report the commit hash and confirm the push succeeded.
+4. **Stop there — do not push.** Report the commit hash and say the change is
+   committed locally and waiting for the owner to push. The remote is
+   `git@github.com:elsalahy/public-res.git`; the owner runs
+   `git push origin master` when ready.
 
-Because each push goes live on the public site immediately, double-check
+Because a push goes live on the public site immediately, double-check
 user-facing text (name, title, dates, contact info, employer names) before
-pushing.
+committing, so what is queued up is ready to publish as-is.
 
 ## Editing the resume content
 
@@ -56,8 +65,8 @@ styling stays consistent.
 
 ## Edit recipes
 
-Concrete examples for the most common requests. Always finish with a commit +
-push to `origin/master`.
+Concrete examples for the most common requests. Always finish with a commit —
+and leave the push to the owner.
 
 ### Update contact info
 The contact block is `<div id="contact">`. Each row has a Font Awesome icon
@@ -120,7 +129,7 @@ Paths are all **relative** (no leading `/`): the resume links down with
 5. Write `blurb` (one line, always visible), `description`, and the
    `achievements` array (bullets shown when expanded).
 6. Add photos (recipe below) or leave `images` pointing at the placeholder.
-7. Commit + push to `origin/master`.
+7. Commit (the owner pushes).
 
 To add a brand-new domain/color, add a `.tl-item[data-domain="x"]` rule (accent
 + tint) and a legend entry in `timeline/index.html`, then use that domain string.
@@ -137,7 +146,7 @@ To add a brand-new domain/color, add a `.tl-item[data-domain="x"]` rule (accent
 3. In that milestone's `images` array, add one entry per photo:
    `{ thumb: "img/<id>/01-thumb.jpg", full: "img/<id>/01.jpg", alt: "..." }`.
    **`alt` is required** — describe the photo (missing alt logs a warning).
-4. Commit the images **and** the `data.js` edit together; push.
+4. Commit the images **and** the `data.js` edit together (the owner pushes).
 
 ### Featured photo
 The **first non-placeholder image** in a milestone's `images` array is shown as
@@ -177,7 +186,7 @@ Same static, push-to-deploy model. Structure mirrors the timeline:
 3. Fill `title`, optional `category` (badge) and `dateLabel`, `tags` (chips),
    `blurb` (card teaser), `description`, optional `highlights` and `links`.
 4. Add photos (recipe below) — **the first image is the card cover.**
-5. Commit + push.
+5. Commit (the owner pushes).
 
 ### Recipe: add a video
 Set the project's `video` to a **YouTube or Vimeo URL** (any common form, e.g.
