@@ -21,6 +21,8 @@
  *   description longer text shown in the detail popup
  *   highlights  array of bullet points shown in the detail popup (optional)
  *   links       array of { label, url } external links (optional)
+ *   note        a short standing note shown above the gallery in the detail
+ *               popup, e.g. an intellectual-property statement (optional)
  *   video       a YouTube or Vimeo URL — embeds a click-to-play player in the
  *               detail popup. Any other URL becomes a "Watch video" button.
  *               For several videos, pass an array of { url, label } objects (or
@@ -54,6 +56,7 @@ window.PROJECTS = [
     links: [
       { label: "Q*Bird products", url: "https://www.q-bird.com/products/" }
     ],
+    note: "Out of respect for Q*Bird's intellectual property, this page shows only material that is already publicly available. No confidential or proprietary information is included.",
     video: "",
     images: [
       { thumb: "img/falqon-series/01-thumb.jpg", full: "img/falqon-series/01.jpg", alt: "The Falqon MQX4000 centre hub — a blue 2U rack unit with photodiode, quantum channel and quantum data ports across the front panel" },
@@ -117,6 +120,7 @@ window.PROJECTS = [
     ],
     links: [
       { label: "genericnode.com", url: "https://www.genericnode.com" },
+      { label: "generic-node-se on GitHub", url: "https://github.com/TheThingsIndustries/generic-node-se" },
       { label: "Microsoft IoT Show episode", url: "https://learn.microsoft.com/en-us/shows/internet-of-things-show/introduction-to-lorawan-and-the-things-network" }
     ],
     video: [
@@ -173,7 +177,10 @@ window.PROJECTS = [
       "Used the UDS ISO 14229 standard to validate the Geely and Volvo functional requirements",
       "Validated requirements for radar sensors that shipped in production cars"
     ],
-    links: [],
+    links: [
+      { label: "Valeo ADAS domain control units", url: "https://www.valeo.com/en/catalogue/cda/adas-domain-control-units/" }
+    ],
+    note: "Out of respect for Valeo's intellectual property, this page shows only material that is already publicly available. No confidential or proprietary information is included.",
     video: "",
     images: [
       { thumb: "img/valeo-adas/01-thumb.jpg", full: "img/valeo-adas/01.jpg", alt: "A Valeo automotive electronic control unit in its cast aluminium housing with colour-coded connectors" },

@@ -92,6 +92,12 @@
   .pd-tag { font-size: 0.78rem; color: #3e6d8e; background: #dfeaf1; padding: 3px 8px; border-radius: 4px; }
   .pd-desc { margin: 0 0 1rem; color: #40484f; }
   .pd-ach { margin: 0 0 1.1rem; padding-left: 1.1rem; }
+  /* short standing note (e.g. an IP statement); sits above the gallery */
+  .pd-note {
+    margin: 0 0 1.2rem; padding: 0.7rem 0.9rem;
+    border-left: 3px solid #c9d2d9; background: #f6f8f9; border-radius: 0 6px 6px 0;
+    font-size: 0.9rem; color: #5a6672;
+  }
   .pd-ach li { margin-bottom: 0.3rem; }
   .pd-links { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 0 0 1.2rem; }
   .pd-link {
@@ -313,6 +319,7 @@
         (p.description ? '<p class="pd-desc">' + esc(p.description) + "</p>" : "") +
         achHtml +
         linksHtml +
+        (p.note ? '<p class="pd-note">' + esc(p.note) + "</p>" : "") +
         galleryHtml;
     }
 
