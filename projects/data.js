@@ -119,43 +119,26 @@ window.PROJECTS = [
   }
 
   ,{
-    id: "valeo-hil-test-bench",
-    title: "Valeo Hardware-in-the-Loop Test Bench (GM, Audi & Daimler ADAS)",
-    category: "Test system",
+    id: "valeo-adas",
+    title: "Valeo ADAS: HIL Test Benches & Radar Validation",
+    category: "Automotive ADAS",
     dateLabel: "2015 – 2017 · Valeo",
-    tags: ["FPGA", "VHDL", "C", "MicroBlaze", "Quad-core", "HIL", "RTOS", "CAN", "FlexRay", "SPI"],
-    blurb: "HIL test-bench firmware used to validate driver-assistance products for GM, Audi and Daimler.",
-    description: "A hardware-in-the-loop test bench for Valeo's driver-assistance products, developed with GM, Audi and Daimler. The bench simulates vehicle buses and sensor inputs so ADAS firmware can be exercised against realistic scenarios before it reaches a car.",
+    tags: ["FPGA", "VHDL", "C", "MicroBlaze", "HIL", "RTOS", "CAN", "FlexRay", "SPI", "UDS ISO 14229", "AUTOSAR", "Diagnostics"],
+    blurb: "Test-bench firmware for GM, Audi and Daimler driver-assistance products, and requirements validation for radar sensors shipping in Geely and Volvo cars.",
+    description: "Two strands of driver-assistance work at Valeo. The first was a hardware-in-the-loop test bench for Valeo's ADAS products, developed with GM, Audi and Daimler: it simulates vehicle buses and sensor inputs so ADAS firmware can be exercised against realistic scenarios before it reaches a car. The second was validating Valeo radar sensors destined for Geely and Volvo production vehicles, working against the customers' functional requirements and the UDS diagnostics standard.",
     highlights: [
       "Developed the SPI bus protocol used in the testing of Valeo Vision products",
       "Developed multiple CAN diagnostics features for ultrasonic parking-assist systems",
       "Developed quad-core compatible firmware, increasing performance by 30%",
       "Optimized software drivers to take advantage of the quad-core system",
-      "Optimized the performance of CAN, FlexRay, SPI and Ethernet drivers"
-    ],
-    links: [],
-    video: "",
-    images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the HIL test bench" })
-    ]
-  }
-
-  ,{
-    id: "valeo-radar-sensor",
-    title: "Valeo Radar Sensor (Geely & Volvo ADAS)",
-    category: "Production ADAS",
-    dateLabel: "2015 – 2017 · Valeo",
-    tags: ["Java", "CAN", "Diagnostics", "UDS ISO 14229", "AUTOSAR", "HIL", "MCDC"],
-    blurb: "Requirements validation for radar sensors shipping in Geely and Volvo production cars.",
-    description: "Validation of Valeo radar sensors destined for Geely and Volvo production vehicles, working against the customers' functional requirements and the UDS diagnostics standard.",
-    highlights: [
+      "Optimized the performance of CAN, FlexRay, SPI and Ethernet drivers",
       "Used the UDS ISO 14229 standard to validate the Geely and Volvo functional requirements",
       "Validated requirements for radar sensors that shipped in production cars"
     ],
     links: [],
     video: "",
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo related to the radar sensor work" })
+      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the HIL test bench or radar validation work" })
     ]
   }
 
