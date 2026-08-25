@@ -203,7 +203,11 @@ window.TIMELINE = [
       { thumb: "img/valeo/07-thumb.jpg", full: "img/valeo/07.jpg", alt: "" },
       { thumb: "img/valeo/08-thumb.jpg", full: "img/valeo/08.jpg", alt: "" },
       { thumb: "img/valeo/09-thumb.jpg", full: "img/valeo/09.jpg", alt: "" },
-      { thumb: "img/valeo/10-thumb.jpg", full: "img/valeo/10.jpg", alt: "" }
+      { thumb: "img/valeo/10-thumb.jpg", full: "img/valeo/10.jpg", alt: "" },
+      // TEDxCairo, May 2016 — attended while at Valeo.
+      { thumb: "img/valeo/11-thumb.jpg", full: "img/valeo/11.jpg", alt: "A TEDxCairo name badge and speaker card for Ahmed Elsalahy on his Valeo desk, next to a monitor showing code" },
+      { thumb: "img/valeo/12-thumb.jpg", full: "img/valeo/12.jpg", alt: "The TEDxCairo stage, lit blue with the event logo and a talk slide on the screen" },
+      { thumb: "img/valeo/13-thumb.jpg", full: "img/valeo/13.jpg", alt: "Ahmed with two colleagues in the TEDxCairo auditorium, the stage behind them" }
     ]
   },
 
@@ -230,7 +234,8 @@ window.TIMELINE = [
       { thumb: "img/foundations/05-thumb.jpg", full: "img/foundations/05.jpg", alt: "" },
       { thumb: "img/foundations/07-thumb.jpg", full: "img/foundations/07.jpg", alt: "" },
       { thumb: "img/foundations/08-thumb.jpg", full: "img/foundations/08.jpg", alt: "" },
-      { thumb: "img/foundations/09-thumb.jpg", full: "img/foundations/09.jpg", alt: "" }
+      { thumb: "img/foundations/09-thumb.jpg", full: "img/foundations/09.jpg", alt: "" },
+      { thumb: "img/foundations/10-thumb.jpg", full: "img/foundations/10.jpg", alt: "The stack of undergraduate engineering textbooks — calculus, physics, electric circuits, digital design, electromagnetics — that the early projects were built on" }
     ]
   }
 

@@ -46,8 +46,13 @@
   .pc-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
   .project-card:hover .pc-cover img { transform: scale(1.04); }
   .pc-body { padding: 0.9rem 1rem 1.1rem; display: flex; flex-direction: column; gap: 0.35rem; flex: 1; }
+  .pc-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+  .pc-date {
+    font-size: 0.88rem; font-weight: 700; color: #202931;
+    font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+  }
   .pc-cat {
-    align-self: flex-start; font-size: 0.66rem; font-weight: 600; letter-spacing: 0.04em;
+    font-size: 0.66rem; font-weight: 600; letter-spacing: 0.04em;
     text-transform: uppercase; color: #ff6d1f; background: #fff1e8; padding: 0.2em 0.55em; border-radius: 999px;
   }
   .pc-title { margin: 0; font-size: 1.1rem; font-weight: 600; color: #202931; }
@@ -78,7 +83,10 @@
   .pd-cat { font-size: 0.66rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
             color: #ff6d1f; background: #fff1e8; padding: 0.2em 0.55em; border-radius: 999px; }
   .pd-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; margin: 0 2rem 0.2rem 0; }
-  .pd-date { color: #606d76; font-size: 0.9rem; }
+  .pd-date {
+    font-size: 1rem; font-weight: 700; color: #202931;
+    font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+  }
   .pd-title { margin: 0.2rem 0 0.6rem; font-size: 1.6rem; font-weight: 600; color: #202931; }
   .pd-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 1rem; }
   .pd-tag { font-size: 0.78rem; color: #3e6d8e; background: #dfeaf1; padding: 3px 8px; border-radius: 4px; }
@@ -232,7 +240,12 @@
         btn.innerHTML =
           '<span class="pc-cover"><img src="' + esc(c.thumb) + '" alt="' + esc(c.alt) + '" loading="lazy"></span>' +
           '<span class="pc-body">' +
-            (p.category ? '<span class="pc-cat">' + esc(p.category) + "</span>" : "") +
+            ((p.dateLabel || p.category)
+              ? '<span class="pc-meta">' +
+                  (p.dateLabel ? '<span class="pc-date">' + esc(p.dateLabel) + "</span>" : "") +
+                  (p.category ? '<span class="pc-cat">' + esc(p.category) + "</span>" : "") +
+                "</span>"
+              : "") +
             '<span class="pc-title">' + esc(p.title) + "</span>" +
             (p.blurb ? '<span class="pc-blurb">' + esc(p.blurb) + "</span>" : "") +
             (tags.length ? '<span class="pc-tags">' + shown + more + "</span>" : "") +
@@ -290,8 +303,8 @@
 
       pdContent.innerHTML =
         '<div class="pd-head">' +
-          (p.category ? '<span class="pd-cat">' + esc(p.category) + "</span>" : "") +
           (p.dateLabel ? '<span class="pd-date">' + esc(p.dateLabel) + "</span>" : "") +
+          (p.category ? '<span class="pd-cat">' + esc(p.category) + "</span>" : "") +
         "</div>" +
         '<h2 class="pd-title" id="pdTitle">' + esc(p.title) + "</h2>" +
         tagsHtml +

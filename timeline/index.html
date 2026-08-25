@@ -94,7 +94,10 @@
     color: var(--accent, #ff6d1f); background: var(--tint, #fff1e8);
     padding: 0.2em 0.55em; border-radius: 999px;
   }
-  .tl-date { font-size: 0.85rem; color: #606d76; }
+  .tl-date {
+    font-size: 0.95rem; font-weight: 700; color: #202931;
+    font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+  }
   .tl-title { margin: 0; font-size: 1.2rem; font-weight: 600; color: #202931; }
   .tl-org { font-size: 0.95rem; color: #606d76; }
   .tl-blurb { margin: 0.4rem 0 0; color: #4a525a; }
@@ -178,6 +181,7 @@
   .lb img { max-width: 100%; max-height: 84vh; border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
   .lb figure { margin: 0; text-align: center; }
   .lb figcaption { color: #d7dce1; font-size: 0.9rem; margin-top: 0.6rem; }
+  .lb figcaption:empty { display: none; }
   .lb-close {
     position: absolute; top: 1rem; right: 1.2rem;
     background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; line-height: 1;
@@ -299,8 +303,8 @@
           '<label class="tl-head" for="' + toggleId + '">' +
             '<span class="tl-head-main">' +
               '<span class="tl-meta">' +
-                '<span class="tl-chip">' + esc(m.domain) + "</span>" +
                 '<span class="tl-date">' + esc(m.dateLabel) + "</span>" +
+                '<span class="tl-chip">' + esc(m.domain) + "</span>" +
               "</span>" +
               '<h3 class="tl-title">' + esc(m.title) + "</h3>" +
               (m.org ? '<div class="tl-org">' + esc(m.org) + "</div>" : "") +
@@ -363,7 +367,9 @@
 
       function open(full, alt) {
         lastFocus = document.activeElement;
-        lbImg.src = full; lbImg.alt = alt || ""; lbCap.textContent = alt || "";
+        /* Visible captions are off for now — the alt text still describes the
+           photo for screen readers. Restore with: lbCap.textContent = alt || ""; */
+        lbImg.src = full; lbImg.alt = alt || ""; lbCap.textContent = "";
         lb.classList.add("open");
         lbClose.focus();
         document.addEventListener("keydown", onKey);
