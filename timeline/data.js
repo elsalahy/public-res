@@ -42,7 +42,6 @@ window.TIMELINE = [
       { thumb: "img/qbird/08-thumb.jpg", full: "img/qbird/08.jpg", alt: "" },
       { thumb: "img/qbird/09-thumb.jpg", full: "img/qbird/09.jpg", alt: "" },
       { thumb: "img/qbird/10-thumb.jpg", full: "img/qbird/10.jpg", alt: "" },
-      { thumb: "img/qbird/11-thumb.jpg", full: "img/qbird/11.jpg", alt: "" },
       { thumb: "img/qbird/12-thumb.jpg", full: "img/qbird/12.jpg", alt: "" },
       { thumb: "img/qbird/13-thumb.jpg", full: "img/qbird/13.jpg", alt: "" },
       { thumb: "img/qbird/14-thumb.jpg", full: "img/qbird/14.jpg", alt: "" },

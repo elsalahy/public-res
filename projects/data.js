@@ -56,7 +56,11 @@ window.PROJECTS = [
     ],
     video: "",
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the Falqon series hardware" })
+      { thumb: "img/falqon-series/01-thumb.jpg", full: "img/falqon-series/01.jpg", alt: "The Falqon MQX4000 centre hub — a blue 2U rack unit with photodiode, quantum channel and quantum data ports across the front panel" },
+      { thumb: "img/falqon-series/02-thumb.jpg", full: "img/falqon-series/02.jpg", alt: "The Falqon MQT4000 user node — a blue 2U rack unit with laser status indicator and quantum channel ports" },
+      { thumb: "img/falqon-series/03-thumb.jpg", full: "img/falqon-series/03.jpg", alt: "The Falqon MQS4000 optical switch — a 1U rack unit with banks of fibre-optic connectors" },
+      { thumb: "img/falqon-series/04-thumb.jpg", full: "img/falqon-series/04.jpg", alt: "A 16 GHz oscilloscope in the lab showing repeating optical pulse traces from the quantum channel" },
+      { thumb: "img/falqon-series/05-thumb.jpg", full: "img/falqon-series/05.jpg", alt: "My desk at Q*Bird — an ultrawide monitor, development boards and the neon Q*Bird logo on the wall" }
     ]
   }
 
@@ -82,7 +86,14 @@ window.PROJECTS = [
     ],
     video: "",
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the Lightyear Zero or the inverter" })
+      { thumb: "img/lightyear-zero-inverter/01-thumb.jpg", full: "img/lightyear-zero-inverter/01.jpg", alt: "Sitting in the driver's seat of the Lightyear car with a thumbs up" },
+      { thumb: "img/lightyear-zero-inverter/02-thumb.jpg", full: "img/lightyear-zero-inverter/02.jpg", alt: "The inverter opened up on the bench — the control board over the power stage in its aluminium housing, with a programmer ribbon attached" },
+      { thumb: "img/lightyear-zero-inverter/03-thumb.jpg", full: "img/lightyear-zero-inverter/03.jpg", alt: "Programming the inverter's SmartFusion2 FPGA with a Microsemi FlashPro4 programmer" },
+      { thumb: "img/lightyear-zero-inverter/04-thumb.jpg", full: "img/lightyear-zero-inverter/04.jpg", alt: "An inverter unit packed in foam on the lab bench next to a Microchip programmer" },
+      { thumb: "img/lightyear-zero-inverter/05-thumb.jpg", full: "img/lightyear-zero-inverter/05.jpg", alt: "At the lab bench with an inverter control board and bench instruments" },
+      { thumb: "img/lightyear-zero-inverter/06-thumb.jpg", full: "img/lightyear-zero-inverter/06.jpg", alt: "In the Lightyear lab, with colleagues working behind the equipment cage" },
+      { thumb: "img/lightyear-zero-inverter/07-thumb.jpg", full: "img/lightyear-zero-inverter/07.jpg", alt: "My desk at Lightyear, looking out over the site being built next door" },
+      { thumb: "img/lightyear-zero-inverter/08-thumb.jpg", full: "img/lightyear-zero-inverter/08.jpg", alt: "Then and now — a university solar car in 2018, and standing beside the Lightyear One in 2021" }
     ]
   }
 
@@ -114,7 +125,34 @@ window.PROJECTS = [
       { url: "https://www.youtube.com/watch?v=HiVEFmhJD7g&t=470s", label: "Innovation Coffee (Arm Software Developers), from my introduction" }
     ],
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the Generic Node device" })
+      { thumb: "img/generic-node/01-thumb.jpg", full: "img/generic-node/01.jpg", alt: "Three Generic Node boards — the sensor edition, a board next to a two-euro coin for scale, and the tracker PCB beside an AA battery" },
+      { thumb: "img/generic-node/02-thumb.jpg", full: "img/generic-node/02.jpg", alt: "Exploded render of the Generic Node Sensor Edition — enclosure, board and battery pack" },
+      { thumb: "img/generic-node/03-thumb.jpg", full: "img/generic-node/03.jpg", alt: "Exploded render of the Generic Node Tracker Edition in its black enclosure" },
+      { thumb: "img/generic-node/04-thumb.jpg", full: "img/generic-node/04.jpg", alt: "Render of the Generic Node tracker board mounted in a metal bracket" },
+      { thumb: "img/generic-node/05-thumb.jpg", full: "img/generic-node/05.jpg", alt: "The Generic Node Sensor Edition v1.1 pinout diagram" },
+      { thumb: "img/generic-node/06-thumb.jpg", full: "img/generic-node/06.jpg", alt: "The Generic Node Sensor Edition software architecture — applications, libraries, target drivers and hardware" },
+      { thumb: "img/generic-node/07-thumb.jpg", full: "img/generic-node/07.jpg", alt: "A finished Generic Node Sensor Edition in its white enclosure next to rechargeable cells and a development board" },
+      { thumb: "img/generic-node/08-thumb.jpg", full: "img/generic-node/08.jpg", alt: "Holding the Generic Node Sensor Edition enclosure, showing the seam between the two halves" },
+      { thumb: "img/generic-node/09-thumb.jpg", full: "img/generic-node/09.jpg", alt: "A row of candidate enclosures lined up while choosing the Generic Node housing" },
+      { thumb: "img/generic-node/10-thumb.jpg", full: "img/generic-node/10.jpg", alt: "The Generic Node Tracker Edition PCB next to an AA battery for scale, its LoRa antenna etched into the board" },
+      { thumb: "img/generic-node/11-thumb.jpg", full: "img/generic-node/11.jpg", alt: "Five Generic Node tracker boards laid out on the desk" },
+      { thumb: "img/generic-node/12-thumb.jpg", full: "img/generic-node/12.jpg", alt: "A tracker board powered up inside its translucent enclosure, status LEDs lit" },
+      { thumb: "img/generic-node/13-thumb.jpg", full: "img/generic-node/13.jpg", alt: "The tracker enclosure closed up with its battery inside" },
+      { thumb: "img/generic-node/14-thumb.jpg", full: "img/generic-node/14.jpg", alt: "Two Generic Node sensor boards connected to an ST-LINK programmer" },
+      { thumb: "img/generic-node/15-thumb.jpg", full: "img/generic-node/15.jpg", alt: "A Generic Node sensor board wired to an ST development board and a battery pack" },
+      { thumb: "img/generic-node/16-thumb.jpg", full: "img/generic-node/16.jpg", alt: "Bench setup with two boards in their enclosures alongside a development board" },
+      { thumb: "img/generic-node/17-thumb.jpg", full: "img/generic-node/17.jpg", alt: "A development board wired through a ribbon cable to a breadboard during driver work" },
+      { thumb: "img/generic-node/18-thumb.jpg", full: "img/generic-node/18.jpg", alt: "An ST development board and a Generic Node board wired up for a low-power measurement" },
+      { thumb: "img/generic-node/19-thumb.jpg", full: "img/generic-node/19.jpg", alt: "An Atmel Power Debugger measuring the tracker board's current draw" },
+      { thumb: "img/generic-node/20-thumb.jpg", full: "img/generic-node/20.jpg", alt: "A stack of Microchip and ST development boards wired together for testing" },
+      { thumb: "img/generic-node/21-thumb.jpg", full: "img/generic-node/21.jpg", alt: "A Microchip development board and a LoRa gateway wired through a breadboard" },
+      { thumb: "img/generic-node/22-thumb.jpg", full: "img/generic-node/22.jpg", alt: "A LoRaWAN module wired to a programmer" },
+      { thumb: "img/generic-node/23-thumb.jpg", full: "img/generic-node/23.jpg", alt: "Working from home on the Generic Node — breadboard, programmer and boards spread across the desk" },
+      { thumb: "img/generic-node/24-thumb.jpg", full: "img/generic-node/24.jpg", alt: "A desk setup with a development board and debugger while working on the firmware" },
+      { thumb: "img/generic-node/25-thumb.jpg", full: "img/generic-node/25.jpg", alt: "An Arm Mbed conference slide — “One LoRaWAN node, endless use cases” — showing the Generic Node sensor set" },
+      { thumb: "img/generic-node/26-thumb.jpg", full: "img/generic-node/26.jpg", alt: "My GitHub profile with the Generic Node repositories pinned" },
+      { thumb: "img/generic-node/27-thumb.jpg", full: "img/generic-node/27.jpg", alt: "A tweet from The Things Network about the ATECC608A-TNGLORA secure element example" },
+      { thumb: "img/generic-node/28-thumb.jpg", full: "img/generic-node/28.jpg", alt: "A Slack message from a colleague about the Generic Node video series" }
     ]
   }
 
@@ -138,7 +176,41 @@ window.PROJECTS = [
     links: [],
     video: "",
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the HIL test bench or radar validation work" })
+      { thumb: "img/valeo-adas/01-thumb.jpg", full: "img/valeo-adas/01.jpg", alt: "A Valeo automotive electronic control unit in its cast aluminium housing with colour-coded connectors" },
+      { thumb: "img/valeo-adas/02-thumb.jpg", full: "img/valeo-adas/02.jpg", alt: "The hardware-in-the-loop test bench — a patch panel of signal terminals wired through to the target board" },
+      { thumb: "img/valeo-adas/03-thumb.jpg", full: "img/valeo-adas/03.jpg", alt: "Three oscilloscope probes on the test points of an ADAS control board" },
+      { thumb: "img/valeo-adas/04-thumb.jpg", full: "img/valeo-adas/04.jpg", alt: "An oscilloscope decoding an SPI bus, showing the clock, the data lines and the decoded words" },
+      { thumb: "img/valeo-adas/05-thumb.jpg", full: "img/valeo-adas/05.jpg", alt: "An oscilloscope capturing an analog sensor signal during radar validation" }
+    ]
+  }
+
+  ,{
+    id: "fun-explorations",
+    title: "Fun Explorations",
+    category: "Side projects",
+    dateLabel: "2015 – 2017 · Cairo",
+    tags: ["LED cube", "PIC", "PCB etching", "Toner transfer", "Laser cutting", "Makerspace"],
+    blurb: "Evening and weekend builds, made for the fun of it — an LED cube, home-etched PCBs and a laser-cut lamp.",
+    description: "Not everything has to ship. These are the things I built for the joy of building: an LED cube soldered together layer by layer with the crew at the ITI Makerspace, circuit boards etched at home from bare copper, and a laser-cut lamp. Evenings and weekends — and some of the most useful practice I ever got.",
+    highlights: [
+      "Hand-soldered an LED cube one layer at a time, with the ITI Makerspace crew",
+      "Etched my own PCBs at home — toner transfer, a ferric chloride bath, single and double-sided boards",
+      "Drove an LED dot-matrix display from a PIC development board",
+      "Laser-cut a dodecahedron lamp with a Voronoi pattern"
+    ],
+    links: [],
+    video: "",
+    images: [
+      { thumb: "img/fun-explorations/01-thumb.jpg", full: "img/fun-explorations/01.jpg", alt: "The finished LED cube glowing on its laser-engraved ITI Makerspace base plate" },
+      { thumb: "img/fun-explorations/02-thumb.jpg", full: "img/fun-explorations/02.jpg", alt: "Soldered LED columns laid out on the desk during the cube build" },
+      { thumb: "img/fun-explorations/03-thumb.jpg", full: "img/fun-explorations/03.jpg", alt: "Soldering an LED layer on a wooden jig, with the LED bins alongside" },
+      { thumb: "img/fun-explorations/04-thumb.jpg", full: "img/fun-explorations/04.jpg", alt: "All the LED rows laid out before assembly into the cube" },
+      { thumb: "img/fun-explorations/05-thumb.jpg", full: "img/fun-explorations/05.jpg", alt: "An LED dot-matrix display driven from a PIC development board" },
+      { thumb: "img/fun-explorations/06-thumb.jpg", full: "img/fun-explorations/06.jpg", alt: "A home-etched PCB in a bath of ferric chloride" },
+      { thumb: "img/fun-explorations/07-thumb.jpg", full: "img/fun-explorations/07.jpg", alt: "Rinsing the etched board in water" },
+      { thumb: "img/fun-explorations/08-thumb.jpg", full: "img/fun-explorations/08.jpg", alt: "The finished board — copper tracks etched on the front" },
+      { thumb: "img/fun-explorations/09-thumb.jpg", full: "img/fun-explorations/09.jpg", alt: "The reverse side of the same home-etched board" },
+      { thumb: "img/fun-explorations/10-thumb.jpg", full: "img/fun-explorations/10.jpg", alt: "A laser-cut dodecahedron lamp with a Voronoi pattern, lit from inside" }
     ]
   }
 
@@ -160,8 +232,21 @@ window.PROJECTS = [
     ],
     video: "",   // e.g. "https://www.youtube.com/watch?v=XXXXXXXXXXX"  (embeds a player)
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the WALL-E robot car" }),
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add another WALL-E photo" })
+      { thumb: "img/wall-e-autonomous-vehicle/01-thumb.jpg", full: "img/wall-e-autonomous-vehicle/01.jpg", alt: "The finished WALL-E robot — a tracked chassis with a weathered body and stereo camera eyes — in the ITI hall" },
+      { thumb: "img/wall-e-autonomous-vehicle/02-thumb.jpg", full: "img/wall-e-autonomous-vehicle/02.jpg", alt: "Kneeling with a team-mate beside WALL-E at the Information Technology Institute" },
+      { thumb: "img/wall-e-autonomous-vehicle/03-thumb.jpg", full: "img/wall-e-autonomous-vehicle/03.jpg", alt: "Kneeling beside WALL-E with the green ball it was tracking, bench power supplies on the floor" },
+      { thumb: "img/wall-e-autonomous-vehicle/04-thumb.jpg", full: "img/wall-e-autonomous-vehicle/04.jpg", alt: "Three of the team with the small WALL-E prototype and the camera-eye assembly" },
+      { thumb: "img/wall-e-autonomous-vehicle/05-thumb.jpg", full: "img/wall-e-autonomous-vehicle/05.jpg", alt: "WALL-E in the makerspace with one track module removed for work" },
+      { thumb: "img/wall-e-autonomous-vehicle/06-thumb.jpg", full: "img/wall-e-autonomous-vehicle/06.jpg", alt: "In the makerspace where WALL-E was built, machines and the wall mural behind" },
+      { thumb: "img/wall-e-autonomous-vehicle/07-thumb.jpg", full: "img/wall-e-autonomous-vehicle/07.jpg", alt: "In the robotics lab, a humanoid robot on display behind us" },
+      { thumb: "img/wall-e-autonomous-vehicle/08-thumb.jpg", full: "img/wall-e-autonomous-vehicle/08.jpg", alt: "The small WALL-E prototype with its camera eyes mounted, wired up on the workbench" },
+      { thumb: "img/wall-e-autonomous-vehicle/09-thumb.jpg", full: "img/wall-e-autonomous-vehicle/09.jpg", alt: "The prototype on the desk, jumper wires running back to the laptop" },
+      { thumb: "img/wall-e-autonomous-vehicle/10-thumb.jpg", full: "img/wall-e-autonomous-vehicle/10.jpg", alt: "Holding the prototype, showing the servo-driven arms and the eye assembly" },
+      { thumb: "img/wall-e-autonomous-vehicle/11-thumb.jpg", full: "img/wall-e-autonomous-vehicle/11.jpg", alt: "Assembling the prototype's arms and neck servos" },
+      { thumb: "img/wall-e-autonomous-vehicle/12-thumb.jpg", full: "img/wall-e-autonomous-vehicle/12.jpg", alt: "Close-up of the servos driving the prototype's arm and neck" },
+      { thumb: "img/wall-e-autonomous-vehicle/13-thumb.jpg", full: "img/wall-e-autonomous-vehicle/13.jpg", alt: "The underside of the prototype's chassis with the motor wiring and sensor board" },
+      { thumb: "img/wall-e-autonomous-vehicle/14-thumb.jpg", full: "img/wall-e-autonomous-vehicle/14.jpg", alt: "Parts, tools and a component organiser spread across the build table" },
+      { thumb: "img/wall-e-autonomous-vehicle/15-thumb.jpg", full: "img/wall-e-autonomous-vehicle/15.jpg", alt: "The prototype next to other robot cars, in front of a chalkboard sketch of WALL-E" }
     ]
   }
 
@@ -181,7 +266,18 @@ window.PROJECTS = [
     links: [],
     video: "",
     images: [
-      Object.assign({}, PLACEHOLDER, { alt: "Placeholder — add a photo of the CNC machine or controller" })
+      { thumb: "img/raspberry-pi-cnc/01-thumb.jpg", full: "img/raspberry-pi-cnc/01.jpg", alt: "The Raspberry Pi wired through a breadboard into the CNC machine's driver electronics" },
+      { thumb: "img/raspberry-pi-cnc/02-thumb.jpg", full: "img/raspberry-pi-cnc/02.jpg", alt: "The CNC gantry and its stepper motors over a sheet of MDF on the bed" },
+      { thumb: "img/raspberry-pi-cnc/03-thumb.jpg", full: "img/raspberry-pi-cnc/03.jpg", alt: "The PIC 18F4550 interface board wired into the machine's control electronics" },
+      { thumb: "img/raspberry-pi-cnc/04-thumb.jpg", full: "img/raspberry-pi-cnc/04.jpg", alt: "The Raspberry Pi Model B next to a pen for scale" },
+      { thumb: "img/raspberry-pi-cnc/05-thumb.jpg", full: "img/raspberry-pi-cnc/05.jpg", alt: "The Raspberry Pi mounted and wired up with its SD card and network cable" },
+      { thumb: "img/raspberry-pi-cnc/06-thumb.jpg", full: "img/raspberry-pi-cnc/06.jpg", alt: "An oscilloscope showing the 50 kHz step pulse train driving the machine" },
+      { thumb: "img/raspberry-pi-cnc/07-thumb.jpg", full: "img/raspberry-pi-cnc/07.jpg", alt: "The team holding up an MDF panel engraved with Tinkerbell" },
+      { thumb: "img/raspberry-pi-cnc/08-thumb.jpg", full: "img/raspberry-pi-cnc/08.jpg", alt: "The finished Tinkerbell engraving, cut on the machine" },
+      { thumb: "img/raspberry-pi-cnc/09-thumb.jpg", full: "img/raspberry-pi-cnc/09.jpg", alt: "Three of us with a lion engraved on an MDF panel" },
+      { thumb: "img/raspberry-pi-cnc/10-thumb.jpg", full: "img/raspberry-pi-cnc/10.jpg", alt: "A round MDF panel engraved with the KITES logo" },
+      { thumb: "img/raspberry-pi-cnc/11-thumb.jpg", full: "img/raspberry-pi-cnc/11.jpg", alt: "The same KITES panel after the cut-out shapes were painted" },
+      { thumb: "img/raspberry-pi-cnc/12-thumb.jpg", full: "img/raspberry-pi-cnc/12.jpg", alt: "An “R ♥ M” motif cut out of MDF" }
     ]
   }
 
