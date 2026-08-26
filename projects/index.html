@@ -145,6 +145,15 @@
   .lb-close { position: absolute; top: 1rem; right: 1.2rem; background: none; border: 0;
               color: #fff; font-size: 1.6rem; cursor: pointer; line-height: 1; }
   .lb-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%);
+            width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%;
+            background: rgba(0, 0, 0, 0.4); color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer; }
+  .lb-nav:hover { background: rgba(0, 0, 0, 0.7); }
+  .lb-nav:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .lb-prev { left: 0.6rem; }
+  .lb-next { right: 0.6rem; }
+  .lb-count { position: absolute; bottom: 1rem; left: 0; right: 0; text-align: center;
+              color: #d7dce1; font-size: 0.85rem; }
 
   footer { margin-top: 3rem; color: #97a0a8; font-size: 0.85rem; text-align: center; }
 
@@ -185,10 +194,13 @@
   <!-- Photo lightbox -->
   <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="lb-close" id="lbClose" aria-label="Close photo">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo"><span class="fas fa-chevron-left" aria-hidden="true"></span></button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo"><span class="fas fa-chevron-right" aria-hidden="true"></span></button>
     <figure>
       <img id="lbImg" src="" alt="">
       <figcaption id="lbCap"></figcaption>
     </figure>
+    <div class="lb-count" id="lbCount" aria-live="polite"></div>
   </div>
 
   <script src="data.js"></script>
@@ -356,7 +368,7 @@
         return;
       }
       var th = e.target.closest(".pd-thumb");
-      if (th) openLightbox(th.getAttribute("data-full"), th.getAttribute("data-alt"));
+      if (th) openLightbox(th);
     });
 
     /* ---- photo lightbox (layered above the popup) ---- */
@@ -364,13 +376,31 @@
     var lbImg = document.getElementById("lbImg");
     var lbCap = document.getElementById("lbCap");
     var lbClose = document.getElementById("lbClose");
+    var lbPrev = document.getElementById("lbPrev");
+    var lbNext = document.getElementById("lbNext");
+    var lbCount = document.getElementById("lbCount");
     var lbReturn = null;
-    function openLightbox(full, alt) {
-      lbReturn = document.activeElement;
+    var lbGroup = [];   /* the thumbs of the project being viewed */
+    var lbIndex = 0;
+    /* Show the i-th photo of the current group; wraps around both ends. */
+    function showPhoto(i) {
+      lbIndex = (i + lbGroup.length) % lbGroup.length;
+      var btn = lbGroup[lbIndex];
       /* Visible captions are off for now — matching the timeline. The alt text
          still describes the photo for screen readers.
-         Restore with: lbCap.textContent = alt || ""; */
-      lbImg.src = full; lbImg.alt = alt || ""; lbCap.textContent = "";
+         Restore with: lbCap.textContent = btn.getAttribute("data-alt") || ""; */
+      lbImg.src = btn.getAttribute("data-full");
+      lbImg.alt = btn.getAttribute("data-alt") || "";
+      lbCap.textContent = "";
+      var many = lbGroup.length > 1;
+      lbPrev.hidden = lbNext.hidden = !many;
+      lbCount.textContent = many ? lbIndex + 1 + " / " + lbGroup.length : "";
+    }
+    function openLightbox(btn) {
+      lbReturn = document.activeElement;
+      var gallery = btn.closest(".pd-gallery");
+      lbGroup = gallery ? Array.prototype.slice.call(gallery.querySelectorAll(".pd-thumb")) : [btn];
+      showPhoto(lbGroup.indexOf(btn));
       lb.classList.add("open");
       lbClose.focus();
     }
@@ -379,6 +409,8 @@
       if (lbReturn && lbReturn.focus) lbReturn.focus();
     }
     lbClose.addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", function () { showPhoto(lbIndex - 1); });
+    lbNext.addEventListener("click", function () { showPhoto(lbIndex + 1); });
     lb.addEventListener("click", function (e) { if (e.target === lb) closeLightbox(); });
 
     /* ---- keyboard: Esc closes topmost layer; Tab traps focus in the popup ---- */
@@ -392,6 +424,10 @@
         if (lb.classList.contains("open")) closeLightbox();
         else if (detail.classList.contains("open")) closeDetail();
         return;
+      }
+      if (lb.classList.contains("open")) {
+        if (e.key === "ArrowRight") showPhoto(lbIndex + 1);
+        if (e.key === "ArrowLeft") showPhoto(lbIndex - 1);
       }
       if (e.key === "Tab" && detail.classList.contains("open") && !lb.classList.contains("open")) {
         var f = focusables(detail);

@@ -187,6 +187,17 @@
     background: none; border: 0; color: #fff; font-size: 1.6rem; cursor: pointer; line-height: 1;
   }
   .lb-close:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .lb-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 2.6rem; height: 2.6rem; border: 0; border-radius: 50%;
+    background: rgba(0, 0, 0, 0.4); color: #fff; font-size: 1.1rem; line-height: 1; cursor: pointer;
+  }
+  .lb-nav:hover { background: rgba(0, 0, 0, 0.7); }
+  .lb-nav:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+  .lb-prev { left: 0.6rem; }
+  .lb-next { right: 0.6rem; }
+  .lb-count { position: absolute; bottom: 1rem; left: 0; right: 0; text-align: center;
+              color: #d7dce1; font-size: 0.85rem; }
 
   footer { margin-top: 3rem; color: #97a0a8; font-size: 0.85rem; text-align: center; }
 
@@ -234,10 +245,13 @@
   <!-- Lightbox -->
   <div class="lb" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
     <button class="lb-close" id="lbClose" aria-label="Close photo">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" aria-label="Previous photo"><span class="fas fa-chevron-left" aria-hidden="true"></span></button>
+    <button class="lb-nav lb-next" id="lbNext" aria-label="Next photo"><span class="fas fa-chevron-right" aria-hidden="true"></span></button>
     <figure>
       <img id="lbImg" src="" alt="">
       <figcaption id="lbCap"></figcaption>
     </figure>
+    <div class="lb-count" id="lbCount" aria-live="polite"></div>
   </div>
 
   <script src="data.js"></script>
@@ -363,13 +377,31 @@
       var lbImg = document.getElementById("lbImg");
       var lbCap = document.getElementById("lbCap");
       var lbClose = document.getElementById("lbClose");
+      var lbPrev = document.getElementById("lbPrev");
+      var lbNext = document.getElementById("lbNext");
+      var lbCount = document.getElementById("lbCount");
       var lastFocus = null;
+      var group = [];   /* the thumbs of the milestone being viewed */
+      var index = 0;
 
-      function open(full, alt) {
-        lastFocus = document.activeElement;
+      /* Show the i-th photo of the current group; wraps around both ends. */
+      function show(i) {
+        index = (i + group.length) % group.length;
+        var btn = group[index];
         /* Visible captions are off for now — the alt text still describes the
            photo for screen readers. Restore with: lbCap.textContent = alt || ""; */
-        lbImg.src = full; lbImg.alt = alt || ""; lbCap.textContent = "";
+        lbImg.src = btn.getAttribute("data-full");
+        lbImg.alt = btn.getAttribute("data-alt") || "";
+        lbCap.textContent = "";
+        var many = group.length > 1;
+        lbPrev.hidden = lbNext.hidden = !many;
+        lbCount.textContent = many ? index + 1 + " / " + group.length : "";
+      }
+      function open(btn) {
+        lastFocus = document.activeElement;
+        var gallery = btn.closest(".tl-gallery");
+        group = gallery ? Array.prototype.slice.call(gallery.querySelectorAll(".tl-thumb")) : [btn];
+        show(group.indexOf(btn));
         lb.classList.add("open");
         lbClose.focus();
         document.addEventListener("keydown", onKey);
@@ -382,15 +414,24 @@
       }
       function onKey(e) {
         if (e.key === "Escape") close();
-        if (e.key === "Tab") { e.preventDefault(); lbClose.focus(); } /* simple focus trap */
+        if (e.key === "ArrowRight") show(index + 1);
+        if (e.key === "ArrowLeft") show(index - 1);
+        if (e.key === "Tab") {                                    /* simple focus trap */
+          e.preventDefault();
+          var stops = [lbPrev, lbNext, lbClose].filter(function (b) { return !b.hidden; });
+          var at = stops.indexOf(document.activeElement);
+          stops[(at + (e.shiftKey ? -1 : 1) + stops.length) % stops.length].focus();
+        }
       }
 
       document.getElementById("timeline").addEventListener("click", function (e) {
         var btn = e.target.closest(".tl-thumb");
         if (!btn) return;
-        open(btn.getAttribute("data-full"), btn.getAttribute("data-alt"));
+        open(btn);
       });
       lbClose.addEventListener("click", close);
+      lbPrev.addEventListener("click", function () { show(index - 1); });
+      lbNext.addEventListener("click", function () { show(index + 1); });
       lb.addEventListener("click", function (e) { if (e.target === lb) close(); });
     }
 
