@@ -32,7 +32,6 @@ window.TIMELINE = [
     images: [
       { thumb: "img/qbird/01-thumb.jpg", full: "img/qbird/01.jpg", alt: "The Q*Bird team gathered behind illuminated Q*BIRD letters at a company event" },
       { thumb: "img/qbird/02-thumb.jpg", full: "img/qbird/02.jpg", alt: "Ahmed with colleagues at the Q*Bird stand at a quantum technology trade fair" },
-      { thumb: "img/qbird/03-thumb.jpg", full: "img/qbird/03.jpg", alt: "The Q*Bird team in company hoodies on the office terrace" },
       { thumb: "img/qbird/04-thumb.jpg", full: "img/qbird/04.jpg", alt: "Full Q*Bird company group photo on the office stairs" },
       // Added in EXIF capture order (Feb 2023 → Nov 2025); the last two carry no
       // date metadata, so they sit at the end. Alt text still to be written.
