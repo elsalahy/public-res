@@ -115,7 +115,6 @@ window.TIMELINE = [
       { thumb: "img/ttn-generic-node/08-thumb.jpg", full: "img/ttn-generic-node/08.jpg", alt: "" },
       { thumb: "img/ttn-generic-node/09-thumb.jpg", full: "img/ttn-generic-node/09.jpg", alt: "" },
       { thumb: "img/ttn-generic-node/10-thumb.jpg", full: "img/ttn-generic-node/10.jpg", alt: "" },
-      { thumb: "img/ttn-generic-node/11-thumb.jpg", full: "img/ttn-generic-node/11.jpg", alt: "" },
       { thumb: "img/ttn-generic-node/12-thumb.jpg", full: "img/ttn-generic-node/12.jpg", alt: "" },
       { thumb: "img/ttn-generic-node/13-thumb.jpg", full: "img/ttn-generic-node/13.jpg", alt: "" },
       { thumb: "img/ttn-generic-node/14-thumb.jpg", full: "img/ttn-generic-node/14.jpg", alt: "" },
