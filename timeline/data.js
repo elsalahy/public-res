@@ -19,20 +19,20 @@ window.TIMELINE = [
   {
     id: "qbird",
     title: "Embedded Software Team Lead",
-    org: "Q*Bird",
+    org: "Falqon Systems (formerly Q*Bird)",
     dateLabel: "Mar 2023 – Present",
     sortKey: 2023.2,               // newest chapter — keep this the highest
     domain: "quantum",
     blurb: "Leading embedded software at a quantum technology company in Delft.",
-    description: "At Q*Bird (Delft, Netherlands) I work on embedded software for quantum-secure communication. I joined as a Senior Embedded Software Engineer in March 2023 and stepped up to Embedded Software Team Lead in September 2023. More detail on the achievements coming soon.",
+    description: "At Falqon Systems (formerly Q*Bird; Delft, Netherlands) I work on embedded software for quantum-secure communication. I joined as a Senior Embedded Software Engineer in March 2023 and stepped up to Embedded Software Team Lead in September 2023. More detail on the achievements coming soon.",
     achievements: [
       "Senior Embedded Software Engineer — Mar 2023 to Sep 2023",
       "Embedded Software Team Lead — Sep 2023 to present"
     ],
     images: [
-      { thumb: "img/qbird/01-thumb.jpg", full: "img/qbird/01.jpg", alt: "The Q*Bird team gathered behind illuminated Q*BIRD letters at a company event" },
-      { thumb: "img/qbird/02-thumb.jpg", full: "img/qbird/02.jpg", alt: "Ahmed with colleagues at the Q*Bird stand at a quantum technology trade fair" },
-      { thumb: "img/qbird/04-thumb.jpg", full: "img/qbird/04.jpg", alt: "Full Q*Bird company group photo on the office stairs" },
+      { thumb: "img/qbird/01-thumb.jpg", full: "img/qbird/01.jpg", alt: "The Falqon Systems team, then Q*Bird, gathered behind illuminated Q*BIRD letters at a company event" },
+      { thumb: "img/qbird/02-thumb.jpg", full: "img/qbird/02.jpg", alt: "Ahmed with colleagues at the company's stand, then branded Q*Bird, at a quantum technology trade fair" },
+      { thumb: "img/qbird/04-thumb.jpg", full: "img/qbird/04.jpg", alt: "Full Falqon Systems company group photo, from the Q*Bird days, on the office stairs" },
       // Added in EXIF capture order (Feb 2023 → Nov 2025); the last two carry no
       // date metadata, so they sit at the end. Alt text still to be written.
       { thumb: "img/qbird/05-thumb.jpg", full: "img/qbird/05.jpg", alt: "" },

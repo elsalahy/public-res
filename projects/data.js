@@ -39,31 +39,33 @@ window.PROJECTS = [
 
   {
     id: "falqon-series",
-    title: "Falqon Series (MQX4000, MQT4000, MQS4000)",
+    title: "Falqon Series (MQX4000 / CH5000, MQT4000 / QN5000, MQS4000)",
     category: "Product line",
-    dateLabel: "2023 – present · Q*Bird",
+    dateLabel: "2023 – present · Falqon Systems",
     tags: ["Rust", "FPGA", "Embedded Linux", "Yocto", "PetaLinux", "Vivado", "CAN", "I2C", "SPI", "SFP", "mTLS", "Tokio", "Jenkins", "Azure"],
-    blurb: "Q*Bird's quantum-secure communication product line: centre hub, user node and optical switch.",
-    description: "The Falqon series is Q*Bird's quantum key distribution product line, deployed with customers across Europe. I architected the embedded software shared by all three products — a Rust and embedded Linux platform on Xilinx RFSoC hardware, built with Yocto and PetaLinux on a RAM-based filesystem — and led the firmware for each product in the chain.",
+    blurb: "Falqon Systems' quantum-secure communication product line: centre hub, user node and optical switch.",
+    description: "The Falqon series is the quantum key distribution product line of Falqon Systems (formerly Q*Bird), deployed with customers across Europe. I architected the embedded software shared across the line — a Rust and embedded Linux platform on Xilinx RFSoC hardware, built with Yocto and PetaLinux on a RAM-based filesystem — and led the firmware for each product in the chain.",
     highlights: [
-      "MQX4000 Center Hub: architected and built firmware that runs 24/7 with zero downtime, continuously fetching high-speed ADC data sampled on the FPGA and keeping the optical chain accurately calibrated",
-      "MQT4000 User Node: designed a microservice calibration system for precise, real-time control of multiple high-speed DACs and ADCs, with coordinated control of the laser",
+      "Helped launch the MK4 and MK5 product generations, leading the RFSoC R&D for both releases",
+      "MQX4000 / CH5000 Center Hub: architected and built firmware that runs 24/7 with zero downtime, continuously fetching high-speed ADC data sampled on the FPGA and keeping the optical chain accurately calibrated",
+      "MQT4000 / QN5000 User Node: designed a microservice calibration system for precise, real-time control of multiple high-speed DACs and ADCs, with coordinated control of the laser",
       "MQS4000 Optical Switch: designed and implemented a high-density optical-splice path switcher driven over an Ethernet interface",
       "Shared platform: one architecture and design language across the line, with kernel drivers and Rust services on Tokio, Tonic, gRPC and Protocol Buffers",
       "Link monitoring: an SFP transceiver driver built on the SFF-8472 digital diagnostics interface over I2C, reading optical power and transceiver health straight from the module so deployed systems raise alarms on signal loss or a degrading link instead of failing silently",
-      "Distributed clock: drivers for the LMK04828B jitter cleaner and LMX2594 PLL/synthesizer, aligning clocks across systems so Q*Bird's patented distributed-clock scheme stays stable in 24/7 operation"
+      "Distributed clock: drivers for the LMK04828B jitter cleaner and LMX2594 PLL/synthesizer, aligning clocks across systems so Falqon Systems' patented distributed-clock scheme stays stable in 24/7 operation"
     ],
     links: [
-      { label: "Q*Bird products", url: "https://www.q-bird.com/products/" }
+      { label: "Falqon Systems solutions", url: "https://www.falqonsystems.com/solutions/" }
     ],
-    note: "Out of respect for Q*Bird's intellectual property, this page shows only material that is already publicly available. No confidential or proprietary information is included.",
+    note: "Out of respect for Falqon Systems' intellectual property, this page shows only material that is already publicly available. No confidential or proprietary information is included.",
     video: "",
     images: [
-      { thumb: "img/falqon-series/01-thumb.jpg", full: "img/falqon-series/01.jpg", alt: "The Falqon MQX4000 centre hub — a blue 2U rack unit with photodiode, quantum channel and quantum data ports across the front panel" },
-      { thumb: "img/falqon-series/02-thumb.jpg", full: "img/falqon-series/02.jpg", alt: "The Falqon MQT4000 user node — a blue 2U rack unit with laser status indicator and quantum channel ports" },
-      { thumb: "img/falqon-series/03-thumb.jpg", full: "img/falqon-series/03.jpg", alt: "The Falqon MQS4000 optical switch — a 1U rack unit with banks of fibre-optic connectors" },
+      { thumb: "img/falqon-series/06-thumb.jpg", full: "img/falqon-series/06.jpg", alt: "Falqon 5000-series units stacked in a server rack — a 1U optical switch above 2U units, their green fibre connectors catching the light" },
+      { thumb: "img/falqon-series/07-thumb.jpg", full: "img/falqon-series/07.jpg", alt: "The Falqon CH5000 connectivity hub — a blue 2U rack unit with photodiode, output, quantum channel and quantum data ports on the front panel" },
+      { thumb: "img/falqon-series/08-thumb.jpg", full: "img/falqon-series/08.jpg", alt: "The Falqon QN5000 QKD node — a blue 2U rack unit with a laser status indicator and quantum channel and quantum data ports" },
+      { thumb: "img/falqon-series/09-thumb.jpg", full: "img/falqon-series/09.jpg", alt: "A Falqon 5000-series quantum optical switch — a 1U rack unit with banks of green fibre-optic connectors" },
       { thumb: "img/falqon-series/04-thumb.jpg", full: "img/falqon-series/04.jpg", alt: "A 16 GHz oscilloscope in the lab showing repeating optical pulse traces from the quantum channel" },
-      { thumb: "img/falqon-series/05-thumb.jpg", full: "img/falqon-series/05.jpg", alt: "My desk at Q*Bird — an ultrawide monitor, development boards and the neon Q*Bird logo on the wall" }
+      { thumb: "img/falqon-series/05-thumb.jpg", full: "img/falqon-series/05.jpg", alt: "My desk at Falqon Systems — an ultrawide monitor, development boards and the neon logo of Q*Bird, the company's former name, on the wall" }
     ]
   }
 
